@@ -26,7 +26,7 @@
   gap: 8px;
   min-height: 44px;
   white-space: nowrap;
-  font: 700 clamp(18px, 2.5vw, 25px)/1 var(--font-pixel);
+  font: 700 clamp(1.125rem, 2.5vw, 1.5625rem)/1 var(--font-pixel);
 }
 
 .workspace-brand svg { color: var(--chapter-ink); }
@@ -60,10 +60,10 @@
 }
 
 .chapter__cover > div:first-child { min-width: 0; }
-.chapter__index { margin: 0 0 9px; color: var(--chapter-ink); font-size: 12px; font-weight: 800; }
+.chapter__index { margin: 0 0 9px; color: var(--chapter-ink); font-size: 0.75rem; font-weight: 800; }
 .chapter__index span { margin-inline: 4px; color: var(--muted); }
-.chapter h1 { margin: 0 0 8px; font: 700 clamp(27px, 4vw, 52px)/1.03 var(--font-pixel); text-wrap: pretty; }
-.chapter__description { margin: 0; max-width: 66ch; color: var(--muted); font-size: clamp(13px, 1.1vw, 16px); line-height: 1.55; }
+.chapter h1 { margin: 0 0 8px; font: 700 clamp(1.6875rem, 4vw, 3.25rem)/1.03 var(--font-pixel); text-wrap: pretty; }
+.chapter__description { margin: 0; max-width: 66ch; color: var(--muted); font-size: clamp(0.8125rem, 1.1vw, 1rem); line-height: 1.55; }
 .chapter__seal {
   flex: none;
   width: clamp(46px, 6vw, 72px);
@@ -97,7 +97,7 @@
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   white-space: normal;
   text-align: center;
-  font: 700 clamp(12px, 1vw, 14px)/1.25 var(--font-body);
+  font: 700 clamp(0.75rem, 1vw, 0.875rem)/1.25 var(--font-body);
 }
 .chapter .module-tabs__link--active { border-bottom-color: var(--chapter-ink); box-shadow: none; }
 .chapter .module-tabs__link:focus-visible { outline-offset: -3px; }
@@ -115,18 +115,18 @@
 }
 .app-shell .bottom-dock__link { min-height: 44px; }
 .app-shell :is(select, input, textarea):focus-visible { outline: 2px solid var(--chapter-ink); outline-offset: 2px; }
-.app-shell--admin :is(.admin-hint, .admin-notice, .admin-surface__header p, .admin-detail, .admin-detail strong, .admin-table, .admin-input) { font-size: 13px; }
+.app-shell--admin :is(.admin-hint, .admin-notice, .admin-surface__header p, .admin-detail, .admin-detail strong, .admin-table, .admin-input) { font-size: 0.8125rem; }
 .app-shell--admin .admin-button { min-height: 44px; white-space: normal; }
 .app-shell--admin .admin-segments button { min-height: 36px; }
 .purge-criteria { min-width: 0; margin: 0; padding: 0; border: 0; }
-.purge-criteria legend { margin-bottom: 8px; font-size: 13px; font-weight: 700; }
+.purge-criteria legend { margin-bottom: 8px; font-size: 0.8125rem; font-weight: 700; }
 .purge-confirm__actions { width: 100%; align-items: end; }
-.purge-confirm__actions label { display: grid; min-width: 0; gap: 4px; font-size: 12px; }
+.purge-confirm__actions label { display: grid; min-width: 0; gap: 4px; font-size: 0.75rem; }
 .purge-confirm__actions label .admin-input { width: min(100%, 140px); min-height: 44px; }
 .console-controls { align-items: end; }
-.console-search { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+.console-search { display: grid; gap: 6px; font-size: 0.8125rem; font-weight: 700; }
 .console-search input { height: 44px; }
-.console-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; color: var(--muted); font-size: 13px; }
+.console-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; color: var(--muted); font-size: 0.8125rem; }
 
 @media (max-width: 600px) {
   .chapter .module-tabs__link { flex: 1; }

@@ -39,7 +39,7 @@
 }
 .app-shell .m08 .m08-parcel { border-top: 3px double var(--folio-ink); }
 .auth-page .auth-card { border-top: 3px double var(--folio-ink); }
-.app-shell :is(.lite, .progreso-lite) .panel > h2 { font: 700 clamp(21px, 2vw, 28px)/1.15 var(--font-pixel); }
+.app-shell :is(.lite, .progreso-lite) .panel > h2 { font: 700 clamp(1.3125rem, 2vw, 1.75rem)/1.15 var(--font-body); }
 .app-shell :is(.m14-panel-head, .admin-surface__header, .progress-page__header) { border-bottom: var(--folio-rule); padding-bottom: 11px; }
 .app-shell .admin-stat > span { color: var(--muted); letter-spacing: 0; font-weight: 700; }
 .app-shell .admin-stat > strong { overflow-wrap: anywhere; }
@@ -62,7 +62,7 @@
   border-radius: var(--folio-control-radius); opacity: 1; box-shadow: none;
 }
 .app-shell :is(.m07-btn-secundario, .m08-btn-secundario, .m09-btn-secundario, .m12-btn-secundario, .admin-button--secondary, .folio-action) { min-height: 44px; border-radius: var(--folio-control-radius); }
-.folio-action { display: inline-flex; gap: 7px; align-items: center; border: 1px solid var(--folio-line); background: var(--surface-raised); padding: 8px 11px; color: var(--text); font: 800 13px var(--font-body); }
+.folio-action { display: inline-flex; gap: 7px; align-items: center; border: 1px solid var(--folio-line); background: var(--surface-raised); padding: 8px 11px; color: var(--text); font: 800 0.8125rem var(--font-body); }
 .folio-action svg { color: var(--folio-ink); }
 .folio-action:hover { border-color: var(--folio-ink); }
 .app-shell :is(.m07-tab, .m08-tab, .m09-tab, .m12-tab, .m14-tab, .admin-segments button, .seg__item):is(.activo, .is-active),

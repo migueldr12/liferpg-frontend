@@ -17,13 +17,13 @@
   min-width: 0;
   color: var(--texto);
 }
-.m08 .titulo-pixel { font-family: var(--fuente-pixel); }
+.m08 .titulo-pixel { font-family: var(--font-body); }
 .m08 .texto-suave { color: var(--texto-suave); }
 .m08 :where(button, textarea, input) { color: var(--texto); }
 
 .m08 h2 {
   margin: 0;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 .m08 p {
   margin: 0;
@@ -50,11 +50,11 @@
 }
 .m08-header h1 {
   margin: 0;
-  font-size: 28px;
+  font-size: 1.75rem;
 }
 .m08-header p {
   margin-top: 4px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .m08-user {
   display: flex;
@@ -71,7 +71,7 @@
 }
 .m08-user small {
   color: var(--oro);
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 .m08-avatar {
   display: inline-flex;
@@ -102,7 +102,7 @@
   border-radius: 7px;
   background: transparent;
   color: var(--texto-suave);
-  font-family: var(--fuente-pixel);
+  font-family: var(--font-body);
   text-decoration: none;
   cursor: pointer;
 }
@@ -112,7 +112,7 @@
 }
 .m08-tabs.chicas .m08-tab {
   padding: 6px 12px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 /* ── Piezas comunes ── */
@@ -128,10 +128,9 @@
 }
 .m08-label {
   color: var(--texto-suave);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.5px;
-  text-transform: uppercase;
 }
 .m08-error {
   margin: 0 0 12px;
@@ -161,15 +160,15 @@
   margin-bottom: 12px;
 }
 .m08-seccion-head .texto-suave {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .m08-badge {
   padding: 2px 8px;
   border-radius: 6px;
   background: var(--rojo);
   color: var(--on-accent);
-  font-family: var(--fuente-pixel);
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
 }
 .m08 textarea {
   width: 100%;
@@ -191,20 +190,20 @@
   border: 2px solid var(--borde);
   border-radius: 10px;
   background: var(--panel-alt);
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 .m08-item-icon.chico {
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .m08-rareza {
   padding: 1px 7px;
   border: 2px solid var(--borde);
   border-radius: 6px;
-  font-family: var(--fuente-pixel);
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 .m08-qty {
@@ -212,8 +211,8 @@
   border: 2px solid var(--borde);
   border-radius: 6px;
   background: var(--bg);
-  font-family: var(--fuente-pixel);
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
   white-space: nowrap;
 }
 .m08-qty.nula {
@@ -274,7 +273,7 @@
   min-width: 0;
 }
 .m08-item-texto strong {
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.2;
 }
 .m08-item-tags {
@@ -302,7 +301,7 @@
   background: var(--bg);
   color: var(--texto);
   text-align: left;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -337,8 +336,8 @@
   border-radius: var(--radio);
   background: var(--verde);
   color: var(--on-accent);
-  font-family: var(--fuente-pixel);
-  font-size: 15px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
   cursor: pointer;
 }
 .m08-btn-primario:disabled {
@@ -362,7 +361,7 @@
 .m08-grid-solicitudes > section > .dispatch-receipt { margin-block: 12px; }
 .m08-empty-inbox { display: flex; align-items: center; gap: 14px; padding: 20px; border: 1px dashed var(--borde); background: var(--panel); border-radius: 6px; }
 .m08-empty-inbox svg { color: var(--yellow); flex: none; }
-.m08 .m08-empty-inbox p { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
+.m08 .m08-empty-inbox p { margin: 5px 0 0; font-size: 0.8125rem; color: var(--muted); }
 .m08-grid-solicitudes .m08-tab { white-space: normal; overflow-wrap: anywhere; min-width: 0; min-height: 44px; }
 .m08-grid-solicitudes :is(.m08-label, .m08-btn-primario, .m08-solicitud-texto) { overflow-wrap: anywhere; }
 .m08-grid-solicitudes .m08-pedidos li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
@@ -400,11 +399,11 @@
   padding: 1px 8px;
   border: 2px solid var(--azul);
   border-radius: 6px;
-  font-family: var(--fuente-pixel);
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
 }
 .m08-cita {
-  font-size: 13px;
+  font-size: 0.8125rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -416,7 +415,7 @@
   border-radius: 8px;
   background: var(--verde);
   color: var(--on-accent);
-  font-family: var(--fuente-pixel);
+  font-family: var(--font-body);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -431,15 +430,15 @@
   border: 2px solid var(--borde);
   border-radius: 8px;
   background: var(--bg);
-  font-family: var(--fuente-pixel);
+  font-family: var(--font-body);
   cursor: pointer;
 }
 .m08-estado {
   padding: 3px 10px;
   border: 2px solid var(--borde);
   border-radius: 6px;
-  font-family: var(--fuente-pixel);
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
   white-space: nowrap;
 }
 .m08-estado.aceptada {
@@ -462,7 +461,7 @@
   border: 2px solid var(--borde);
   border-radius: 12px;
   background: var(--bg);
-  font-size: 13px;
+  font-size: 0.8125rem;
   cursor: pointer;
 }
 .m08-opcion strong {
@@ -483,7 +482,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 .m08-pedidos li {
@@ -517,7 +516,7 @@
   border-radius: 6px;
   background: var(--borde);
   color: var(--texto);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .m08-tab.activo .m08-contador {
   background: var(--verde);
@@ -544,17 +543,16 @@
   border: 0;
   background: none;
   color: var(--texto-suave);
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 .m08-direccion {
   padding: 2px 8px;
   border: 2px solid var(--morado);
   border-radius: 6px;
-  font-family: var(--fuente-pixel);
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
   white-space: nowrap;
 }
 .m08-direccion.recibido {
@@ -575,14 +573,14 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .m08-vacio {
   padding: 40px;
   border: 2px dashed var(--borde);
   border-radius: 14px;
   color: var(--texto-suave);
-  font-family: var(--fuente-pixel);
+  font-family: var(--font-body);
   text-align: center;
 }
 

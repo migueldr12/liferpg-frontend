@@ -14,16 +14,16 @@
 }
 .m07 .texto-suave { color: var(--texto-suave); }
 
-.m07-search-label { display: grid; gap: 6px; width: min(100%, 320px); font-size: 13px; font-weight: 700; }
-.m07-card-amigo .m07-card-info h2 { font: 800 16px/1.3 var(--font-body); overflow-wrap: anywhere; }
-.m07-card-amigo .m07-card-info p { margin-top: 3px; font-size: 13px; overflow-wrap: anywhere; }
-.m07-card-amigo .m07-card-head small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); }
+.m07-search-label { display: grid; gap: 6px; width: min(100%, 320px); font-size: 0.8125rem; font-weight: 700; }
+.m07-card-amigo .m07-card-info h2 { font: 800 1rem/1.3 var(--font-body); overflow-wrap: anywhere; }
+.m07-card-amigo .m07-card-info p { margin-top: 3px; font-size: 0.8125rem; overflow-wrap: anywhere; }
+.m07-card-amigo .m07-card-head small { display: block; margin-top: 3px; font-size: 0.75rem; color: var(--muted); }
 .m07-card-amigo .m07-card-actions button { min-height: 44px; }
 
 .m07 h2 {
   margin: 0;
-  font-family: var(--fuente-pixel);
-  font-size: 20px;
+  font-family: var(--font-body);
+  font-size: 1.25rem;
 }
 .m07 p {
   margin: 0;
@@ -43,12 +43,12 @@
 }
 .m07-header h1 {
   margin: 0;
-  font-size: 26px;
+  font-size: 1.625rem;
 }
 .m07-header p {
   margin-top: 4px;
   color: var(--texto-suave);
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 /* ── Componentes comunes ── */
@@ -64,10 +64,9 @@
 }
 .m07-label {
   color: var(--texto-suave);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.5px;
-  text-transform: uppercase;
 }
 .m07-badge-solo-lectura {
   display: inline-flex;
@@ -78,7 +77,7 @@
   border-radius: 6px;
   background: var(--surface-raised);
   color: var(--texto-suave);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 /* ── Inputs y Botones ── */
@@ -100,8 +99,8 @@
   border-radius: var(--radio);
   background: var(--verde);
   color: var(--on-accent);
-  font-family: var(--fuente-pixel);
-  font-size: 15px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
   cursor: pointer;
 }
 .m07-btn-secundario {
@@ -110,7 +109,7 @@
   border-radius: 8px;
   background: var(--bg);
   color: var(--texto);
-  font-family: var(--fuente-pixel);
+  font-family: var(--font-body);
   cursor: pointer;
 }
 .m07-btn-peligro {
@@ -119,7 +118,7 @@
   border-radius: 6px;
   background: transparent;
   color: var(--rojo);
-  font-size: 12px;
+  font-size: 0.75rem;
   cursor: pointer;
 }
 
@@ -128,7 +127,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .m07-barra-label {
   flex: none;
@@ -168,8 +167,8 @@
   border-radius: 7px;
   background: transparent;
   color: var(--texto-suave);
-  font-family: var(--fuente-pixel);
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
   cursor: pointer;
 }
 .m07-tab.activo {
@@ -190,7 +189,7 @@
   border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--texto);
-  font-family: var(--fuente-pixel);
+  font-family: var(--font-body);
   cursor: pointer;
 }
 .m07-opcion.activo {
@@ -261,9 +260,9 @@
   gap: 8px;
   margin-top: 4px;
 }
-.m07-streak { color: var(--area-fisico); font-family: var(--fuente-pixel); white-space: nowrap; }
+.m07-streak { color: var(--area-fisico); font-family: var(--font-body); white-space: nowrap; }
 .m07-remove-confirm { display: flex; align-items: center; gap: 8px; margin-top: auto; }
-.m07-remove-confirm span { flex: 1; font-size: 12px; font-weight: 700; }
+.m07-remove-confirm span { flex: 1; font-size: 0.75rem; font-weight: 700; }
 .m07-empty { padding: 30px; border: 2px dashed var(--borde); border-radius: 12px; color: var(--texto-suave); text-align: center; }
 
 /* ── Perfil Espejo ── */
@@ -278,7 +277,7 @@
   background: #24493f;
   overflow: hidden;
 }
-.m07-level { padding: 2px 8px; border-radius: 7px; background: var(--oro); color: #241a00; font-size: 13px; white-space: nowrap; }
+.m07-level { padding: 2px 8px; border-radius: 7px; background: var(--oro); color: #241a00; font-size: 0.8125rem; white-space: nowrap; }
 .m07-cta-link { display: flex; align-items: center; justify-content: center; box-sizing: border-box; text-decoration: none; }
 .m07-privado-box {
   padding: 12px;
@@ -286,26 +285,26 @@
   border-radius: 8px;
   background: var(--bg);
   color: var(--texto-suave);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 /* ──  Código de amistad y agregar amigo  ── */
 .m07-profile-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
 .m07-profile-col { display: grid; gap: 16px; min-width: 0; align-content: start; }
 @media (max-width: 860px) { .m07-profile-grid { grid-template-columns: minmax(0, 1fr); } }
-.m07-code-card h2, .m07-friend-zone h2, .m07-add-form h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font: 700 clamp(19px, 2vw, 24px)/1.2 var(--fuente-pixel, 'Pixelify Sans', monospace); }
+.m07-code-card h2, .m07-friend-zone h2, .m07-add-form h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font: 700 clamp(1.1875rem, 2vw, 1.5rem)/1.2 var(--font-body); }
 .m07-code-card__value {
   margin: 0 0 14px; padding: 14px 16px; border: 2px dashed var(--action); border-radius: 8px; background: var(--bg, var(--surface-muted));
-  font: 700 clamp(26px, 5vw, 34px)/1 'Pixelify Sans', monospace; letter-spacing: .12em; text-align: center; overflow-wrap: anywhere; user-select: all;
+  font: 700 clamp(1.625rem, 5vw, 2.125rem)/1 var(--font-body); letter-spacing: .12em; text-align: center; overflow-wrap: anywhere; user-select: all;
 }
 .m07-code-card__actions, .m07-add-form__actions, .m07-friend-zone__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
 .m07-code-card__actions > *, .m07-friend-zone__actions > *, .m07-add-form__actions > * { flex: 1 1 150px; justify-content: center; }
 .m07-code-card__status:empty { display: none; }
-.m07-code-card__status { margin: 0 0 8px; color: var(--action-text); font-size: 13px; font-weight: 700; }
+.m07-code-card__status { margin: 0 0 8px; color: var(--action-text); font-size: 0.8125rem; font-weight: 700; }
 .m07-add-form { margin-top: 16px; }
-.m07-code-input { width: min(100%, 320px); display: block; margin: 6px 0 10px; font: 700 22px 'Pixelify Sans', monospace; letter-spacing: .12em; text-transform: uppercase; }
+.m07-code-input { width: min(100%, 320px); display: block; margin: 6px 0 10px; font: 700 1.375rem var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
 .m07-code-input::placeholder { font-weight: 500; letter-spacing: .04em; text-transform: none; color: var(--muted); opacity: .8; user-select: none; }
-.m07-add-form__error { min-height: 1.4em; margin: 8px 0 0; color: var(--red-text); font-size: 13px; font-weight: 700; }
+.m07-add-form__error { min-height: 1.4em; margin: 8px 0 0; color: var(--red-text); font-size: 0.8125rem; font-weight: 700; }
 .m07-add-trigger { display: inline-flex; align-items: center; gap: 8px; }
 
 /* Layout responsivo */

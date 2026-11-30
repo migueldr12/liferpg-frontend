@@ -20,13 +20,13 @@
   min-width: 0;
   color: var(--texto);
 }
-.m09 .titulo-pixel { font-family: var(--fuente-pixel); }
+.m09 .titulo-pixel { font-family: var(--font-body); }
 .m09 .texto-suave { color: var(--texto-suave); }
 .m09 :where(button, textarea, input) { color: var(--texto); }
 
 .m09 h2 {
   margin: 0;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 .m09 p {
   margin: 0;
@@ -60,11 +60,11 @@
 }
 .m09-header h1 {
   margin: 0;
-  font-size: 28px;
+  font-size: 1.75rem;
 }
 .m09-header p {
   margin-top: 4px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .m09-user {
   display: flex;
@@ -81,7 +81,7 @@
 }
 .m09-user small {
   color: var(--oro);
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 .m09-avatar {
   display: inline-grid;
@@ -90,7 +90,7 @@
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 .m09-tabs {
   display: flex;
@@ -107,7 +107,7 @@
   border-radius: 7px;
   background: transparent;
   color: var(--texto-suave);
-  font-family: var(--fuente-pixel);
+  font-family: var(--font-body);
   text-decoration: none;
   cursor: pointer;
 }
@@ -117,7 +117,7 @@
 }
 .m09-tabs.chicas .m09-tab {
   padding: 6px 11px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 /* ── Piezas comunes ── */
@@ -133,10 +133,9 @@
 }
 .m09-label {
   color: var(--texto-suave);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.5px;
-  text-transform: uppercase;
 }
 .m09-error {
   margin: 0 0 12px;
@@ -168,21 +167,21 @@
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .m09-icono.grande {
   width: 64px;
   height: 64px;
   border-radius: 16px;
-  font-size: 32px;
+  font-size: 2rem;
 }
 .m09-tag {
   display: inline-block;
   padding: 1px 8px;
   border: 2px solid var(--borde);
   border-radius: 6px;
-  font-family: var(--fuente-pixel);
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 .m09-tag.origen-mision {
@@ -215,7 +214,7 @@
   border: 2px dashed var(--borde);
   border-radius: 14px;
   color: var(--texto-suave);
-  font-family: var(--fuente-pixel);
+  font-family: var(--font-body);
   text-align: center;
 }
 .m09 textarea {
@@ -235,7 +234,7 @@
   border-radius: 8px;
   background: var(--verde);
   color: var(--on-accent);
-  font-family: var(--fuente-pixel);
+  font-family: var(--font-body);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -251,7 +250,7 @@
   border-radius: 8px;
   background: var(--bg);
   color: var(--texto);
-  font-family: var(--fuente-pixel);
+  font-family: var(--font-body);
   text-decoration: none;
   cursor: pointer;
 }
@@ -263,7 +262,7 @@
   border: 2px solid var(--borde);
   border-radius: 8px;
   background: var(--panel);
-  font-size: 13px;
+  font-size: 0.8125rem;
   cursor: pointer;
 }
 .m09-btn-icono.peligro:hover {
@@ -310,24 +309,23 @@ a.m09-tabla-fila:hover {
   border: 0;
   background: none;
   color: var(--texto-suave);
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 .m09-fecha {
   display: grid;
   line-height: 1.15;
 }
 .m09-fecha small {
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 .m09-titulo {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .m09-puntos {
   text-align: right;
@@ -342,8 +340,8 @@ a.m09-tabla-fila:hover {
   gap: 16px;
   margin-bottom: 14px;
 }
-.m09-activity-header h2 { margin: 3px 0; font-size: 28px; }
-.m09-activity-header a:not(.m09-btn-secundario) { color: var(--texto-suave); font-size: 13px; font-weight: 700; text-decoration: none; }
+.m09-activity-header h2 { margin: 3px 0; font-size: 1.75rem; }
+.m09-activity-header a:not(.m09-btn-secundario) { color: var(--texto-suave); font-size: 0.8125rem; font-weight: 700; text-decoration: none; }
 .m09-grid-detalle {
   display: grid;
   grid-template-columns: 420px minmax(0, 1fr);
@@ -356,7 +354,7 @@ a.m09-tabla-fila:hover {
   gap: 14px;
 }
 .m09-ficha h2 {
-  font-size: 24px;
+  font-size: 1.5rem;
   line-height: 1.05;
 }
 .m09-tags {
@@ -381,7 +379,7 @@ a.m09-tabla-fila:hover {
 }
 .m09-datos dd {
   margin: 0;
-  font-size: 22px;
+  font-size: 1.375rem;
 }
 .m09-recorrido {
   display: grid;
@@ -389,7 +387,7 @@ a.m09-tabla-fila:hover {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .m09-recorrido li {
   display: flex;
@@ -418,7 +416,7 @@ a.m09-tabla-fila:hover {
   padding: 10px 12px;
   border: 2px dashed var(--verde);
   border-radius: 12px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 .m09-aviso.enfoque {
@@ -487,7 +485,7 @@ a.m09-tabla-fila:hover {
   border: 2px solid var(--borde);
   border-radius: 12px;
   background: var(--bg);
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 .m09-editar {
@@ -506,7 +504,7 @@ a.m09-tabla-fila:hover {
   display: flex;
   gap: 12px;
   color: var(--texto-suave);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 .m09-leyenda i {
@@ -529,8 +527,8 @@ a.m09-tabla-fila:hover {
   width: 28px;
   padding-bottom: 22px;
   color: var(--texto-suave);
-  font-family: var(--fuente-pixel);
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
 }
 .m09-area {
   display: flex;
@@ -587,8 +585,8 @@ a.m09-tabla-fila:hover {
   flex: 1;
   min-width: 0;
   color: var(--texto-suave);
-  font-family: var(--fuente-pixel);
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
   text-align: center;
   white-space: nowrap;
 }
@@ -610,11 +608,11 @@ a.m09-tabla-fila:hover {
   background: var(--panel);
 }
 .m09-dona b {
-  font-size: 32px;
+  font-size: 2rem;
   line-height: 1;
 }
 .m09-dona small {
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 .m09-distribucion {
@@ -631,7 +629,7 @@ a.m09-tabla-fila:hover {
   gap: 10px;
 }
 .m09-distribucion b {
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 .m09-distribucion span:last-child {
   text-align: right;
@@ -642,7 +640,7 @@ a.m09-tabla-fila:hover {
   border: 2px dashed var(--oro);
   border-radius: 12px;
   background: var(--bg);
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.45;
 }
 
@@ -680,6 +678,6 @@ a.m09-tabla-fila:hover {
     padding: 0 3px;
   }
   .m09-etiquetas span {
-    font-size: 10px;
+    font-size: 0.75rem;
   }
 }

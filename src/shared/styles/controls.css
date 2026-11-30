@@ -13,7 +13,7 @@
 /* Desplegables */
 :is(.app-shell, .auth-page, .m16) select:not([multiple]) {
   appearance: none; -webkit-appearance: none;
-  min-height: 44px; padding: 8px 40px 8px 12px; color: var(--text); font: 600 14px var(--font-body);
+  min-height: 44px; padding: 8px 40px 8px 12px; color: var(--text); font: 600 0.875rem var(--font-body);
   background-color: var(--control-bg); background-image: var(--control-select-arrow);
   background-repeat: no-repeat; background-position: right 12px center; background-size: 18px;
   border: 2px solid color-mix(in srgb, var(--action) 45%, var(--border)); border-radius: var(--folio-control-radius, 8px);
@@ -26,7 +26,7 @@
 /* Selectores de fecha */
 :is(.app-shell, .auth-page) input[type='date'] {
   appearance: none; -webkit-appearance: none; position: relative;
-  min-height: 44px; padding: 8px 12px; color: var(--text); font: 600 15px var(--font-body);
+  min-height: 44px; padding: 8px 12px; color: var(--text); font: 600 0.9375rem var(--font-body);
   background-color: var(--control-bg); border: 2px solid color-mix(in srgb, var(--action) 45%, var(--border));
   border-radius: var(--folio-control-radius, 8px); cursor: pointer;
 }

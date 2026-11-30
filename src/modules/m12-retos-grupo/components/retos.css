@@ -20,13 +20,13 @@
   min-width: 0;
   color: var(--texto);
 }
-.m12 .titulo-pixel { font-family: var(--fuente-pixel); }
+.m12 .titulo-pixel { font-family: var(--font-body); }
 .m12 .texto-suave { color: var(--texto-suave); }
 .m12 :where(button, textarea, input, select) { color: var(--texto); }
 
 .m12 h2 {
   margin: 0;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 .m12 p {
   margin: 0;
@@ -46,11 +46,11 @@
 }
 .m12-header h1 {
   margin: 0;
-  font-size: 28px;
+  font-size: 1.75rem;
 }
 .m12-header p {
   margin-top: 4px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .m12-user {
   display: flex;
@@ -67,7 +67,7 @@
 }
 .m12-user small {
   color: var(--oro);
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 .m12-avatar {
   display: inline-flex;
@@ -96,7 +96,7 @@
   border-radius: 7px;
   background: transparent;
   color: var(--texto-suave);
-  font-family: var(--fuente-pixel);
+  font-family: var(--font-body);
   text-decoration: none;
   cursor: pointer;
 }
@@ -106,7 +106,7 @@
 }
 .m12-tabs.chicas .m12-tab {
   padding: 6px 12px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 /* ── Piezas comunes ── */
@@ -122,10 +122,9 @@
 }
 .m12-label {
   color: var(--texto-suave);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.5px;
-  text-transform: uppercase;
 }
 .m12-error {
   margin: 0 0 12px;
@@ -141,7 +140,7 @@
   width: 26px;
   height: 26px;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 0.875rem;
   vertical-align: middle;
 }
 .m12-barra {
@@ -198,7 +197,7 @@
   border-radius: 8px;
   background: var(--verde);
   color: var(--on-accent);
-  font-family: var(--fuente-pixel);
+  font-family: var(--font-body);
   cursor: pointer;
 }
 .m12-btn-secundario {
@@ -206,7 +205,7 @@
   border: 2px solid var(--borde);
   border-radius: 8px;
   background: var(--bg);
-  font-family: var(--fuente-pixel);
+  font-family: var(--font-body);
   cursor: pointer;
 }
 .m12-btn-texto {
@@ -223,8 +222,8 @@
   border-radius: var(--radio);
   background: var(--verde);
   color: var(--on-accent);
-  font-family: var(--fuente-pixel);
-  font-size: 15px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
   cursor: pointer;
 }
 
@@ -277,7 +276,7 @@
 }
 .m12-reto small {
   color: var(--texto-suave);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .m12-crear {
   padding: 14px;
@@ -285,7 +284,7 @@
   border-radius: 12px;
   background: transparent;
   color: var(--texto-suave);
-  font-family: var(--fuente-pixel);
+  font-family: var(--font-body);
   cursor: pointer;
 }
 .m12-crear.activo { border-color: var(--verde); background: var(--green-soft); color: var(--texto); }
@@ -305,13 +304,13 @@
   border: 2px solid var(--borde);
   border-radius: 16px;
   background: var(--bg);
-  font-size: 13px;
+  font-size: 0.8125rem;
   cursor: pointer;
 }
 .m12-form-derecha { min-height: 470px; }
 .m12-form-derecha .m12-label { display: grid; gap: 7px; flex: 1; }
 .m12-opciones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-.m12-opciones button { padding: 10px; border: 2px solid var(--borde); border-radius: 9px; background: var(--bg); cursor: pointer; font-family: var(--fuente-pixel); }
+.m12-opciones button { padding: 10px; border: 2px solid var(--borde); border-radius: 9px; background: var(--bg); cursor: pointer; font-family: var(--font-body); }
 .m12-opciones button.activo { border-color: var(--verde); background: var(--green-soft); }
 .m12-chip input {
   position: absolute;
@@ -329,8 +328,8 @@
   border: 2px solid var(--oro);
   border-radius: 8px;
   color: var(--oro);
-  font-family: var(--fuente-pixel);
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
 }
 .m12-total {
   display: flex;
@@ -338,7 +337,7 @@
   align-items: baseline;
 }
 .m12-total b {
-  font-size: 32px;
+  font-size: 2rem;
 }
 .m12-barra-grupal {
   display: flex;
@@ -379,7 +378,7 @@
 .m12-leyenda {
   display: flex;
   gap: 12px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .m12-cuadro {
   display: inline-block;
@@ -408,7 +407,7 @@
   justify-content: space-between;
   padding-bottom: 36px;
   color: var(--texto-suave);
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 .m12-grupo-barras {
   display: flex;
@@ -455,14 +454,14 @@
   gap: 12px;
 }
 .m12-tarjeta p {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .m12-pts {
   padding: 2px 8px;
   border: 2px solid;
   border-radius: 6px;
-  font-family: var(--fuente-pixel);
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
 }
 .m12-pts.sube {
   border-color: var(--verde);
@@ -531,8 +530,8 @@
   border-radius: 6px;
   background: var(--oro);
   color: var(--on-accent);
-  font-family: var(--fuente-pixel);
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
 }
 .m12-escena {
   height: 220px;
