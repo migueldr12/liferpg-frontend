@@ -47,5 +47,6 @@ export function useParty() {
     loading,
     error,
     eliminarAmigo: handleRemove,
+    reload: cargar,
   };
 }

@@ -1,3 +1,4 @@
+import { EmptyState } from '../../../../shared/components/EmptyState';
 import React, { useState } from 'react';
 import LiteLayout from '../../components/lite/LiteShell';
 import { useProgressResource } from '../../hooks/useProgressResource';
@@ -19,7 +20,7 @@ export default function ProgresoPendientesPage() {
       {error && <p role="alert">{error}</p>}
       {data && <>
         <div className="progress-summary"><strong>{data.habitosCumplidos} / {data.habitosDebidos}</strong><span>hábitos cumplidos<br /><small>{data.cerrado ? 'Día cerrado' : 'Día en curso'}</small></span></div>
-        {data.totalPendientes === 0 ? <p className="progress-empty">No hay pendientes para esta fecha.</p> :
+        {data.totalPendientes === 0 ? <EmptyState icon="check" title="No hay pendientes para esta fecha">Prueba con otra fecha en el selector de arriba, o aprovecha para registrar algo hoy en la app móvil.</EmptyState> :
           <ul className="progress-list">{[...data.habitos, ...data.misiones].map((item) => <li key={`${item.tipo}-${item.id}`}>
             <span className="progress-list__icon"><CatalogIcon icon={icons[item.area]} size={20} /></span><span><strong>{item.nombre}</strong><small>{item.tipo === 'HABITO' ? 'Hábito' : 'Misión'} · {areas[item.area] ?? item.area}</small></span>
           </li>)}</ul>}

@@ -31,6 +31,9 @@ const NEUTRAL = { acc: '', mood: 'happy' };
  */
 export function mascotFor(person = {}) {
   if (person.mascot) return person.mascot;
+  // La API de retos envía la especie elegida (CAT, DOG, DRAGON, HAMSTER, LION) y el color de su mascota.
+  const pet = person.species ?? person.pet;
+  if (pet) return { pet: String(pet).toLowerCase(), color: person.mascotColor ?? person.color, acc: '', mood: 'happy' };
   if (person.mascotColor) return { color: person.mascotColor, acc: '', mood: 'happy' };
   return NEUTRAL;
 }

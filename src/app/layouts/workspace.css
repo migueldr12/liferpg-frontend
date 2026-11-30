@@ -1,9 +1,8 @@
 .app-shell {
-  --chapter-ink: var(--yellow);
+  --chapter-ink: var(--action);
   --workspace-gutter: clamp(16px, 4vw, 56px);
 }
 
-.app-shell--admin { --chapter-ink: var(--purple); }
 
 .workspace-masthead {
   background: var(--surface-muted);
@@ -103,7 +102,17 @@
 .chapter .module-tabs__link--active { border-bottom-color: var(--chapter-ink); box-shadow: none; }
 .chapter .module-tabs__link:focus-visible { outline-offset: -3px; }
 
-.app-shell .workspace__body { min-width: 0; padding: clamp(18px, 2.5vw, 32px) 0 calc(110px + env(safe-area-inset-bottom)); }
+.app-shell .workspace__body { min-width: 0; padding: clamp(18px, 2.5vw, 32px) 0 clamp(24px, 4vw, 40px); }
+
+/* La barra de navegación nunca tapa contenido: la página se divide en cabecera fija, zona de
+   contenido con su propio desplazamiento y barra inferior. */
+.app-shell { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.app-shell .workspace-masthead { flex: none; }
+.app-shell .workspace-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: 12px; }
+.app-shell .bottom-dock {
+  position: relative; left: auto; bottom: auto; transform: none; flex: none;
+  margin: 32px auto max(12px, env(safe-area-inset-bottom)); /* el margen superior deja libre el icono activo que sobresale */
+}
 .app-shell .bottom-dock__link { min-height: 44px; }
 .app-shell :is(select, input, textarea):focus-visible { outline: 2px solid var(--chapter-ink); outline-offset: 2px; }
 .app-shell--admin :is(.admin-hint, .admin-notice, .admin-surface__header p, .admin-detail, .admin-detail strong, .admin-table, .admin-input) { font-size: 13px; }
@@ -118,7 +127,6 @@
 .console-search { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
 .console-search input { height: 44px; }
 .console-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; color: var(--muted); font-size: 13px; }
-.app-shell--admin .bottom-dock__link--active .bottom-dock__icon { background: #bd68dc; border-color: #71358e; box-shadow: 0 4px 0 #71358e; }
 
 @media (max-width: 600px) {
   .chapter .module-tabs__link { flex: 1; }

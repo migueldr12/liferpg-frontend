@@ -1,3 +1,5 @@
+import { BackLink } from '../../../shared/components/BackLink';
+import { EmptyState, Hint } from '../../../shared/components/EmptyState';
 import { Icon } from '../../../shared/components/Icon';
 import { CATEGORY_ICON_OPTIONS, CATEGORY_TYPES, ITEM_GROUPS, ITEM_ICON_OPTIONS, useCatalogo } from '../hooks/useCatalogo';
 import { CatalogIcon } from '../../../shared/components/CatalogIcon';
@@ -27,11 +29,11 @@ export default function CatalogoPage() {
   return (
     <div className="m14">
 
-      {vm.error && <p className="m14-error">{vm.error}</p>}
+      {vm.error && <p className="m14-error" role="alert">{vm.error}</p>}
       {vm.notice && <p className="m14-notice">{vm.notice}</p>}
 
       {vm.loading ? (
-        <p className="texto-suave">Cargando catálogo…</p>
+        <EmptyState kind="loading" title="Cargando el catálogo…">Estamos trayendo categorías y artículos.</EmptyState>
       ) : (
         <div className="m14-grid-catalogo">
           {/* Categorías (RDF137, RDF138) */}
@@ -43,6 +45,7 @@ export default function CatalogoPage() {
 
             {vm.categoryForm && (
               <form className="m14-subform" onSubmit={(e) => { e.preventDefault(); vm.saveCategory(); }}>
+                <BackLink onClick={vm.closeCategoryForm}>Cancelar y volver</BackLink>
                 <input placeholder="Nombre de la categoría" value={vm.categoryForm.name} autoFocus
                   onChange={(e) => vm.setCategoryForm({ ...vm.categoryForm, name: e.target.value })} />
                 <select value={vm.categoryForm.type}
@@ -72,6 +75,7 @@ export default function CatalogoPage() {
                 </li>
               ))}
             </ul>
+            {!vm.categories.length && <Hint>Aún no hay categorías. Toca «+ Nueva» para crear la primera; los artículos se agrupan en ellas.</Hint>}
           </section>
 
           {/* Artículos (RDF140) */}
@@ -91,6 +95,7 @@ export default function CatalogoPage() {
 
             {vm.itemForm && (
               <form className="m14-subform" onSubmit={(e) => { e.preventDefault(); vm.saveItem(); }}>
+                <BackLink onClick={vm.closeItemForm}>Cancelar y volver</BackLink>
                 <input placeholder="Nombre del artículo" value={vm.itemForm.name} autoFocus
                   onChange={(e) => vm.setItemForm({ ...vm.itemForm, name: e.target.value })} />
                 <div className="m14-row">
@@ -110,6 +115,9 @@ export default function CatalogoPage() {
               </form>
             )}
 
+            {!vm.visibleItems.length && <EmptyState icon="gift" title="No hay artículos en este grupo" action={{ label: '+ Artículo', onClick: vm.openNewItem }}>
+              Cambia de pestaña para ver otros grupos, o agrega el primer artículo de este.
+            </EmptyState>}
             <div className="m14-items">
               {vm.visibleItems.map((item) => (
                 <article key={item.id} className={item.active ? 'm14-item' : 'm14-item inactivo'}>

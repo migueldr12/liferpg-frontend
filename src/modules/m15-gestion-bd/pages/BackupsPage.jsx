@@ -38,13 +38,14 @@ export function BackupsPage() {
     <Surface title="Exportar perfiles">
       {loading && <p role="status">Cargando perfiles…</p>}
       {error && <p role="alert">{error}</p>}
-      {!loading && !profiles.length && !error && <p>No hay perfiles disponibles.</p>}
+      {!loading && !profiles.length && !error && <p className="admin-hint">Todavía no hay perfiles para exportar. Aparecerán aquí cuando existan usuarios jugadores.</p>}
       <fieldset><legend>Perfiles (hasta 20)</legend>{profiles.map((profile) => <label key={profile.id} style={{ display: 'block' }}>
         <input type="checkbox" checked={selected.includes(profile.id)} disabled={!selected.includes(profile.id) && selected.length >= 20} onChange={() => toggle(profile.id, setSelected)} /> {profile.displayName}{profile.profile?.alias ? ` · ${profile.profile.alias}` : ''}
       </label>)}</fieldset>
       <fieldset><legend>Contenido</legend>{SECTIONS.map((section) => <label key={section.id} style={{ display: 'block' }}>
         <input type="checkbox" checked={sections.includes(section.id)} onChange={() => toggle(section.id, setSections)} /> {section.label}
       </label>)}</fieldset>
+      {(!selected.length || !sections.length) && <p className="admin-hint">Elige al menos un perfil y un tipo de contenido para activar la descarga.</p>}
       <ActionButton disabled={!selected.length || !sections.length || busy} onClick={exportProfiles}>{busy ? 'Exportando…' : 'Descargar JSON'}</ActionButton>
     </Surface>
     <Surface title="Respaldo restaurable"><p>La exportación de perfiles no es un respaldo de la base. El respaldo restaurable de MongoDB requiere configurar las herramientas y el almacenamiento del servidor.</p></Surface>

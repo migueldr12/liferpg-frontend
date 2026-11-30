@@ -1,3 +1,4 @@
+import { EmptyState, Hint } from '../../../shared/components/EmptyState';
 import { CatalogIcon } from '../../../shared/components/CatalogIcon';
 import { useMetricasGrupo } from '../hooks/useMetricasGrupo';
 import '../components/retos.css';
@@ -14,7 +15,10 @@ export default function MetricasPage() {
   return (
     <div className="m12">
 
-      {vm.error && <p className="m12-error">{vm.error}</p>}
+      {vm.error && <EmptyState compact kind="error" title="No pudimos cargar tus métricas" action={{ label: 'Reintentar', onClick: () => window.location.reload() }}>{vm.error}</EmptyState>}
+      {vm.loading && !vm.error && <EmptyState compact kind="loading" title="Comparando contra tu grupo…">Calculamos tu cumplimiento y el promedio de tu party.</EmptyState>}
+      {!vm.loading && !vm.error && vm.friendsCount === 0 && <EmptyState compact icon="friends" title="Agrega amigos para comparar"
+        action={{ label: 'Agregar amigo', to: '/lite/amigos/party?agregar=1' }}>Las barras de «Promedio del grupo» se llenan con el cumplimiento de tu party.</EmptyState>}
 
       <div className="m12-grid-metricas">
         {/* Gráfica: tú vs promedio del grupo (RDF123) */}

@@ -39,6 +39,8 @@ contenido escondido detrás del dock o que requiere scroll.
 
 ## Estado por pantalla
 
+> Nota (30-nov-2026): la pantalla 7.3 «Códigos» ya no existe. Cada persona tiene un código de amistad fijo que se ve en su perfil (`/lite/amigos`), y los amigos se agregan con el botón «Agregar amigo» (en el perfil y en `/lite/amigos/party`). Las filas 01–03 describen el diseño anterior.
+
 | # | Pantalla | Ruta PWA | docH | Estado | Diferencias principales |
 |---|----------|----------|------|--------|-------------------------|
 | 01 | 7.1 Lista de amigos | `/lite/amigos` | 745 | Mayor | Tarjeta distinta: mockup muestra badge `LV21` amarillo, racha en recuadro naranja con 🔥, stats CUL/FÍS/ENF en una fila con barras; PWA usa "LV 21" plano, "34 días" en texto, 3 filas CULTURA/FISICO(sin tilde)/ENFOQUE y botón texto "Eliminar" en vez de icono. Buscador sin icono de lupa; "ORDENAR:" con dos puntos; contador "6 / 30 amigos" sin caja. |

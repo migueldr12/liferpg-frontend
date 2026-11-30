@@ -32,7 +32,7 @@
 .m08 a:focus-visible,
 .m08 textarea:focus-visible,
 .m08 label:focus-within {
-  outline: 2px solid var(--oro);
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
@@ -312,7 +312,7 @@
   border-color: var(--yellow);
   background: color-mix(in srgb, var(--yellow) 9%, var(--surface-muted));
 }
-.m08-amigo > svg { color: var(--yellow); }
+.m08-amigo > svg { color: var(--action-text); }
 .m08 .m08-parcel { border-top: 3px double var(--yellow); border-radius: 5px 5px 12px 12px; }
 .m08 .m08-parcel .m08-label { text-transform: none; letter-spacing: 0; }
 .m08 .m08-parcel textarea { background: repeating-linear-gradient(to bottom, var(--bg) 0 calc(1.6em - 1px), var(--borde) calc(1.6em - 1px) 1.6em) 0 10px / auto auto local; line-height: 1.6; }

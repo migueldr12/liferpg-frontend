@@ -322,7 +322,7 @@
   background: var(--green-soft);
 }
 .m12-chip:focus-within {
-  outline: 2px solid var(--oro);
+  outline: 2px solid var(--text);
 }
 .m12-premio {
   padding: 6px 10px;

@@ -1,8 +1,9 @@
 import { PixelMascot } from '../../shared/components/PixelMascot';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Icon } from '../../shared/components/Icon';
 import { ModuleTabs } from '../../shared/components/ModuleScreen';
+import { MyMascotProvider } from '../../shared/components/MyMascot';
 import { adminModules, liteModules } from '../router/modules';
 import { http } from '../../api/httpClient';
 import { AUTH_MODE } from '../../config/env';
@@ -28,9 +29,14 @@ export function AppLayout({ variant }) {
   const screen = current.screens.find((item) => item.path === subpath)
     ?? (isFriendProfile ? { title: 'Ficha de compañero', subtitle: 'Consulta el progreso que tu amigo comparte contigo.' } : undefined)
     ?? (current.id === 'm09' && subpath ? current.screens.find((item) => item.path === 'detalle') : current.screens[0]);
+  const scroller = useRef(null);
   const [theme, setTheme] = useState(getInitialTheme);
   const [miPerfil, setMiPerfil] = useState(null);
+  const [myId, setMyId] = useState(null);
   const session = useSession();
+
+  // Al cambiar de pantalla se vuelve al inicio de la zona de contenido
+  useEffect(() => { scroller.current?.scrollTo(0, 0); }, [pathname]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -49,6 +55,9 @@ export function AppLayout({ variant }) {
     let cancelled = false;
     http('/tamagotchi').then((data) => { if (!cancelled) setMiPerfil(data); }).catch(() => {
       // El perfil puede no existir todavía o la API puede no estar disponible.
+    });
+    http('/usuarios/me').then((me) => { if (!cancelled) setMyId(me?.id ?? null); }).catch(() => {
+      // Sin id no se reconoce "tu" mascota en las listas; se dibuja la de cada persona.
     });
     return () => { cancelled = true; };
   }, [isAdmin, session.user]);
@@ -71,7 +80,7 @@ export function AppLayout({ variant }) {
             <Icon name={isAdmin ? 'shield' : 'book'} size={21} /> Life-RPG
           </Link>
           <div className="workspace-account">
-            <ProfileChip className="profile-chip" {...(!isAdmin && { to: '/lite/amigos/perfil', 'aria-label': 'Abrir mi perfil espejo' })}>
+            <ProfileChip className="profile-chip" {...(!isAdmin && { to: '/lite/amigos', 'aria-label': 'Abrir mi perfil espejo' })}>
               <span className={`profile-chip__avatar ${isAdmin ? 'profile-chip__avatar--admin' : ''}`}>
                 {isAdmin ? <Icon name="shield" size={22} /> : <PixelMascot {...mascotProps} width={32} height={30} label="Tu mascota" />}
               </span>
@@ -91,6 +100,7 @@ export function AppLayout({ variant }) {
           </div>
         </div>
       </header>
+      <div className="workspace-scroll" ref={scroller}>
       <main className="workspace" id="main-content" tabIndex={-1}>
         <header className="chapter">
           <div className="chapter__cover">
@@ -103,8 +113,9 @@ export function AppLayout({ variant }) {
           </div>
           <ModuleTabs module={current} prefix={prefix} />
         </header>
-        <div className="workspace__body"><Outlet /></div>
+        <div className="workspace__body"><MyMascotProvider value={{ mascot: miPerfil || cuenta?.pet ? mascotProps : null, userId: myId }}><Outlet /></MyMascotProvider></div>
       </main>
+      </div>
 
       <nav className="bottom-dock" aria-label={isAdmin ? 'Navegación de administración' : 'Navegación del perfil lite'}>
         {modules.map((module) => (

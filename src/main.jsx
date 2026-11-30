@@ -5,6 +5,9 @@ import { AppRouter } from './app/router/AppRouter';
 import { SessionProvider } from './modules/m00-usuarios-autenticacion/hooks/SessionProvider';
 import './shared/styles/index.css';
 import './shared/styles/folio.css';
+import './shared/styles/actions.css';
+import './shared/styles/guidance.css';
+import './shared/styles/controls.css';
 
 // El tema guardado se aplica desde el arranque: también debe verse en las pantallas de acceso.
 try {

@@ -10,7 +10,6 @@ import AnimoHistorialPage from '../../modules/m10-notificaciones/pages/AnimoHist
 import AnimoAvisosPage from '../../modules/m10-notificaciones/pages/AnimoAvisosPage';
 import ListaPartyPage from '../../modules/m07-visualizador-usuarios/pages/ListaPartyPage';
 import PerfilEspejoPage from '../../modules/m07-visualizador-usuarios/pages/PerfilEspejoPage';
-import GestorCodigosPage from '../../modules/m07-visualizador-usuarios/pages/GestorCodigosPage';
 import CofrePage from '../../modules/m08-botin/pages/CofrePage';
 import SolicitudesPage from '../../modules/m08-botin/pages/SolicitudesPage';
 import HistorialPage from '../../modules/m08-botin/pages/HistorialPage';
@@ -40,7 +39,7 @@ import BienvenidaPage from '../../modules/m00-usuarios-autenticacion/pages/Bienv
 import SesionErrorPage from '../../modules/m00-usuarios-autenticacion/pages/SesionErrorPage';
 
 const implementedScreens = {
-  m07: { '': <ListaPartyPage />, perfil: <PerfilEspejoPage />, codigos: <GestorCodigosPage /> },
+  m07: { '': <PerfilEspejoPage />, party: <ListaPartyPage /> },
   m08: { cofre: <CofrePage />, solicitudes: <SolicitudesPage />, historial: <HistorialPage /> },
   m09: { '': <ActividadesPage />, detalle: <UltimaActividad />, graficas: <GraficasPage /> },
   m10: { '': <AnimoAvisosPage />, avisos: <AnimoAvisosPage />, stickers: <AnimoStickersPage />, historial: <AnimoHistorialPage /> },

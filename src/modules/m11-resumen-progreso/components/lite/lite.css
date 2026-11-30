@@ -13,7 +13,7 @@
 }
 .progreso-lite *, .progreso-lite *::before, .progreso-lite *::after { box-sizing: border-box; }
 .progreso-lite button, .progreso-lite a { font-family: inherit; color: inherit; }
-.progreso-lite :focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.progreso-lite :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
 /* ---------- Header ---------- */
 .lite-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
@@ -139,7 +139,7 @@
 .friend { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--panel-2); cursor: pointer; }
 .friend.is-selected { border-color: var(--green); background: var(--green-soft); }
 .friend input { position: absolute; opacity: 0; pointer-events: none; }
-.friend:has(input:focus-visible) { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.friend:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
 .friend__info { flex: 1; min-width: 0; }
 .friend__name { display: block; font-weight: 800; font-size: 15px; }
 .friend__status { display: block; color: var(--muted); font-size: 12px; }
@@ -223,7 +223,7 @@
 .days21 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
 .day21 { aspect-ratio: 1; max-height: 56px; border: 2px solid var(--line); border-radius: 8px; background: var(--panel-2); }
 .day21.is-on { background: var(--green); border-color: var(--green-deep); }
-.day21.is-today { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.day21.is-today { outline: 2px solid var(--text); outline-offset: 2px; }
 
 .scene { position: relative; min-height: 300px; border: 2px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: #24493f; }
 .scene { background: var(--surface); }

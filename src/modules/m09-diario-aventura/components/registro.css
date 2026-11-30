@@ -9,7 +9,7 @@
 .adventure-ledger__header svg { color: var(--yellow); flex: none; }
 .adventure-ledger__header > span { color: var(--muted); font-size: 12px; font-weight: 700; }
 .adventure-ledger__scroll { max-height: clamp(235px, 46dvh, 490px); overflow: auto; scrollbar-color: var(--muted) var(--surface-muted); }
-.adventure-ledger__scroll:focus-visible { outline: 2px solid var(--yellow); outline-offset: -2px; }
+.adventure-ledger__scroll:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
 .adventure-ledger table { width: 100%; min-width: 655px; border-collapse: separate; border-spacing: 0; font-size: 13px; text-align: left; }
 .adventure-ledger th, .adventure-ledger td { padding: 9px 13px; border-bottom: 1px solid var(--border); background: var(--surface); }
 .adventure-ledger thead th { position: sticky; top: 0; z-index: 2; background: var(--surface-raised); color: var(--muted); font-size: 12px; }

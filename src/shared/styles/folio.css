@@ -6,9 +6,9 @@
   --folio-aqua: #7ed4e9;
   --folio-violet: var(--purple);
   --folio-rose: #f59993;
-  --folio-ink: var(--folio-gold);
-  --folio-wax: #efc773;
-  --folio-wax-text: #251a0c;
+  --folio-ink: var(--action);
+  --folio-wax: var(--action);
+  --folio-wax-text: var(--on-action);
   --folio-paper: var(--surface);
   --folio-line: var(--border);
   --folio-rule: 1px dashed var(--folio-line);
@@ -16,9 +16,6 @@
   --folio-tint: color-mix(in srgb, var(--folio-ink) 9%, var(--folio-paper));
 }
 :root[data-theme='light'] { --folio-aqua: #16657c; --folio-rose: #a33547; }
-.app-shell:is([data-chapter='diario'], [data-chapter='host']) { --folio-ink: var(--folio-aqua); --folio-wax: #a3ddeb; --folio-wax-text: #11272d; }
-.app-shell:is([data-chapter='animo'], [data-chapter='economia']) { --folio-ink: var(--folio-violet); --folio-wax: #d3a7ea; --folio-wax-text: #2b1535; }
-.app-shell:is([data-chapter='progreso'], [data-chapter='datos']) { --folio-ink: var(--folio-rose); --folio-wax: #f4b1aa; --folio-wax-text: #35181b; }
 .app-shell {
   --chapter-ink: var(--folio-ink);
   --folio-tint: color-mix(in srgb, var(--folio-ink) 9%, var(--folio-paper));
@@ -27,10 +24,10 @@
 .app-shell .chapter .module-tabs { border-top: var(--folio-rule); border-bottom-right-radius: 5px; }
 .app-shell .workspace-account a.profile-chip:hover { border-color: var(--folio-ink); }
 .app-shell .bottom-dock .bottom-dock__link--active .bottom-dock__icon {
-  --bookmark-edge: color-mix(in srgb, var(--folio-wax) 55%, #242237);
+  --bookmark-edge: var(--action-deep);
   color: var(--folio-wax-text); background: var(--folio-wax); border-color: var(--bookmark-edge);
   border-radius: 5px 12px 5px 5px;
-  box-shadow: 0 3px 0 var(--bookmark-edge), inset 0 2px 0 #ffffff38;
+  box-shadow: 0 3px 0 var(--bookmark-edge), inset 0 2px 0 rgba(255,255,255,.22);
 }
 
 /* Los distintos módulos comparten la misma encuadernación, conservando su estructura. */
@@ -48,12 +45,12 @@
 .app-shell .admin-stat > strong { overflow-wrap: anywhere; }
 .app-shell .lite { padding: 0; }
 
-/* El sello de color indica una acción; el verde queda para estados de logro. */
+/* Regla única: el verde de acción (10%) marca todo lo que se puede pulsar. */
 .app-shell :is(.m07-btn-primario, .m08-btn-primario, .m08-btn-chico, .m09-btn-chico, .m12-btn-primario, .m12-btn-chico, .m14-btn-primario, .admin-button--primary, .lite .btn, .progreso-lite .btn):not(:disabled),
 .auth-page .auth-primary:not(:disabled), .m16 .lp-btn--primary {
   color: var(--folio-wax-text);
   background: var(--folio-wax);
-  border: 1px solid color-mix(in srgb, var(--folio-wax) 45%, #2e2730);
+  border: 1px solid var(--action-deep);
   border-bottom-width: 3px;
   border-radius: var(--folio-control-radius);
   box-shadow: none;

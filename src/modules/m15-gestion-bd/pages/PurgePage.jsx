@@ -70,6 +70,7 @@ export function PurgePage() {
           <legend>Antigüedad de los registros</legend>
           <Segmented label="Antigüedad" options={[30, 90, 180].map((value) => ({ value, label: `${value} días` }))} value={days} onChange={updateDays} />
           <p className="admin-hint">Selecciona al menos un tipo de registro y calcula cuántos se eliminarían.</p>
+          {!categories.length && !loading && <p className="admin-hint">No se pudieron cargar los tipos de registro. Usa «Reintentar» arriba o revisa tu conexión.</p>}
           <div className="purge-categories">{categories.map((category) => { const count = category.counts?.[days] ?? category.count; return <label key={category.id} className={selected.includes(category.id) ? 'is-selected' : ''}><input type="checkbox" checked={selected.includes(category.id)} onChange={() => updateSelection(selected.includes(category.id) ? selected.filter((id) => id !== category.id) : [...selected, category.id])} /><span><strong>{category.label}</strong><small>{category.detail} · más de {days} días</small></span>{count != null && <b>{numberFormat.format(count)}</b>}</label>; })}</div>
         </fieldset>
         <div className="purge-confirm" aria-busy={busy || purging}>

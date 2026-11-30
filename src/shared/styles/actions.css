@@ -1,0 +1,92 @@
+/* Color de acción (el 10% de 60/30/10): todo lo que se puede pulsar o elegir es verde.
+   Va al final de la cascada para unificar los estilos que cada módulo definió por su cuenta. */
+
+/* Elementos elegibles: seleccionados = borde verde, fondo verde suave y barra inferior. */
+.app-shell :is(
+  .m07-opcion, .m08-opcion, .m08-amigo, .m08-item, .m12-reto, .m12-crear, .m12-chip,
+  .m12-opciones button, .m14-icon, .day-card, .sticker-card, .friend, .repeat-chip, .mood-item
+):is(.activo, .is-selected, .is-new),
+.app-shell :is(.admin-chips--select button.is-selected, .backup-sections label:has(input:checked)),
+.auth-page :is(.auth-chip--on, .auth-pet-card[aria-pressed='true']) {
+  color: var(--text);
+  border-color: var(--action);
+  background: var(--action-soft);
+  box-shadow: inset 0 -2px 0 var(--action);
+}
+.app-shell .m08-tab.activo .m08-contador { background: var(--action); color: var(--on-action); }
+
+/* Botones primarios de todos los módulos que folio.css no alcanzaba. */
+.app-shell :is(.m14-btn-chico, .m09-btn-chico, .m12-btn-chico):not(:disabled) {
+  color: var(--on-action); background: var(--action); border: 1px solid var(--action-deep); border-bottom-width: 3px;
+}
+.app-shell :is(.m07-btn-primario, .m08-btn-primario, .m12-btn-primario, .m14-btn-primario, .admin-button--primary, .lite .btn, .progreso-lite .btn):not(:disabled):hover,
+.auth-page .auth-primary:not(:disabled):hover, .m16 .lp-btn--primary:hover { background: var(--action-hover); }
+
+/* Botones secundarios: borde y texto verde, para que también se lean como acción. */
+.app-shell :is(.m07-btn-secundario, .m08-btn-secundario, .m09-btn-secundario, .m12-btn-secundario, .admin-button--secondary, .folio-action) {
+  color: var(--action-text); border-color: color-mix(in srgb, var(--action) 55%, var(--border)); background: var(--surface-raised);
+}
+.app-shell :is(.m07-btn-secundario, .m08-btn-secundario, .m09-btn-secundario, .m12-btn-secundario, .admin-button--secondary, .folio-action):hover {
+  border-color: var(--action); background: var(--action-soft);
+}
+.folio-action svg { color: currentColor; }
+
+/* Enlaces y textos pulsables. */
+.text-link, .m16 .lp-textlink, .auth-page .auth-link, .lite a:not(.btn), .progreso-lite a:not(.btn),
+.dispatch-receipt a, .companion-sheet__open, .m07-empty a, .m08-vacio a, .m09-vacio a { color: var(--action-text); }
+.m16 .lp-faq__item[open] .lp-faq__chev { color: var(--action-text); }
+.m16 .lp-switch__btn.is-active { background: var(--action-soft); box-shadow: inset 0 -2px 0 var(--action); }
+.dispatch-receipt { --receipt-ink: var(--action); }
+
+/* Interruptores, sliders y casillas. */
+.m14-switch input:checked + .m14-switch-ui { background: var(--action); border-color: var(--action-deep); }
+:is(input[type='range'], input[type='checkbox'], input[type='radio']) { accent-color: var(--action); }
+.auth-input:focus, .app-shell :is(select, input, textarea):focus-visible { outline-color: var(--action); border-color: var(--action); }
+
+/* Controles deshabilitados: se explican con el texto de ayuda de cada pantalla, no solo con el color. */
+.app-shell :is(button, .btn):disabled { cursor: not-allowed; }
+
+/* Lo que ya no es acción deja de ser verde: tu fila en una comparación es azul. */
+.app-shell :is(.m12-cuadro.tu, .m12-col-tu) { background: var(--blue); border-color: var(--blue); }
+
+/* Opciones sin seleccionar (filtros, pestañas, segmentos): también se pulsan, así que llevan el verde de acción.
+   La opción seleccionada conserva su texto normal con borde y fondo verdes. */
+.app-shell :is(.m07-tab, .m08-tab, .m09-tab, .m12-tab, .m14-tab, .admin-segments button, .console-methods button, .seg__item):not(.activo):not(.is-active) { color: var(--action-text); }
+.app-shell :is(.m07-tab, .m08-tab, .m09-tab, .m12-tab, .m14-tab, .admin-segments button, .console-methods button, .seg__item):not(.activo):not(.is-active):hover { background: var(--action-soft); }
+.app-shell .module-tabs__link:not(.module-tabs__link--active) { color: var(--action-text); }
+.app-shell .module-tabs__link:not(.module-tabs__link--active):hover { background: var(--action-soft); color: var(--action-text); }
+
+/* Filas y tarjetas que abren otra pantalla: la flecha lo indica. */
+.adventure-ledger__chevron { color: var(--action-text); }
+.adventure-ledger tbody th a:hover .adventure-ledger__chevron { color: var(--action); }
+
+/* Botones de texto ("Cancelar", "Borrar búsqueda"…) y de crear. */
+.app-shell :is(.m07-btn-texto, .m08-btn-texto, .m09-btn-texto, .m12-btn-texto, .m14-btn-texto) { color: var(--action-text); }
+.app-shell .m12-crear:not(.activo) { color: var(--action-text); border-color: color-mix(in srgb, var(--action) 60%, var(--border)); }
+.app-shell .m12-crear:not(.activo):hover { background: var(--action-soft); border-color: var(--action); }
+
+/* Opciones del formulario de cuenta (género, metas): sin seleccionar también se pulsan. */
+.auth-page .auth-chip:not(.auth-chip--on) { color: var(--action-text); border-color: color-mix(in srgb, var(--action) 45%, var(--border)); }
+.auth-page .auth-chip:not(.auth-chip--on):hover { background: var(--action-soft); border-color: var(--action); }
+.auth-page input[type='date'] { color-scheme: dark; }
+:root[data-theme='light'] .auth-page input[type='date'] { color-scheme: light; }
+
+/* Inicio de sesión y alta: «Mostrar», «¿Olvidaste…?», «Crear cuenta» y similares son acciones. */
+.auth-page :is(.auth-show, .auth-link) { color: var(--action-text); }
+.auth-page .auth-show:hover, .auth-page .auth-link:hover { text-decoration: underline; }
+.auth-page .auth-link strong { color: inherit; font-weight: 800; }
+
+/* Un botón primario deshabilitado sigue siendo "la acción": mismo verde, atenuado y con borde punteado.
+   La razón de que esté inactivo la explica el texto de ayuda de cada pantalla. */
+.auth-page .auth-primary:disabled,
+.app-shell :is(.m07-btn-primario, .m08-btn-primario, .m12-btn-primario, .m14-btn-primario, .admin-button--primary, .lite .btn, .progreso-lite .btn):disabled,
+.empty-state__action:disabled {
+  color: var(--action-text); background: var(--action-soft);
+  border: 1px dashed color-mix(in srgb, var(--action) 70%, var(--border)); opacity: .8; box-shadow: none;
+}
+
+/* Cabecera: tema, cerrar sesión y el chip de perfil (con su nivel) son acciones. */
+.theme-toggle, .workspace-account .theme-toggle { color: var(--action-text); }
+.theme-toggle:hover { border-color: var(--action); background: var(--action-soft); color: var(--action-text); }
+.profile-chip__identity small { color: var(--action-text); }
+.app-shell .workspace-account a.profile-chip:hover { border-color: var(--action); background: var(--action-soft); }

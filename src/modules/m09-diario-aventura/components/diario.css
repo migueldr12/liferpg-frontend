@@ -34,7 +34,7 @@
 .m09 button:focus-visible,
 .m09 a:focus-visible,
 .m09 textarea:focus-visible {
-  outline: 2px solid var(--oro);
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 .m09-sr {

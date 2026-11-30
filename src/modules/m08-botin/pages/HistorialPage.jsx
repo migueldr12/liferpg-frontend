@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { EmptyState, Hint } from '../../../shared/components/EmptyState';
 import { Icon } from '../../../shared/components/Icon';
 import { CatalogIcon } from '../../../shared/components/CatalogIcon';
 import Avatar from '../components/Avatar';
@@ -12,7 +14,8 @@ export default function HistorialPage() {
   return (
     <div className="m08">
 
-      {vm.error && <p className="m08-error" role="alert">{vm.error}</p>}
+      {vm.error && <EmptyState compact kind="error" title="No pudimos cargar tu historial" action={{ label: 'Reintentar', onClick: () => window.location.reload() }}>{vm.error}</EmptyState>}
+      {vm.loading && !vm.error && <EmptyState compact kind="loading" title="Cargando tu historial…">Estamos buscando los regalos que enviaste y recibiste.</EmptyState>}
 
       {/* Filtros: dirección, amigo y rango de fechas (RDF087) */}
       <div className="m08-filtros">
@@ -65,8 +68,12 @@ export default function HistorialPage() {
             <span role="cell" className="texto-suave m08-mensaje">{h.message || '—'}</span>
           </div>
         ))}
-        {!vm.loading && vm.rows.length === 0 && <p className="m08-vacio">Sin movimientos con estos filtros</p>}
       </div>
+      {!vm.loading && !vm.error && vm.rows.length === 0 && <EmptyState icon="gift" title="Aún no hay movimientos aquí"
+        action={{ label: 'Ir al cofre para enviar un regalo', to: '/lite/botin/cofre' }}>
+        Cada regalo que envíes o recibas aparecerá en esta lista. Si ya hubo regalos, prueba con otro filtro: «Todos», otro amigo o un rango de fechas más amplio.
+      </EmptyState>}
+      {!vm.loading && vm.friends.length === 0 && <Hint>Aún no tienes amigos, por eso solo ves «Todos». <Link to="/lite/amigos/party?agregar=1">Agregar un amigo</Link></Hint>}
     </div>
   );
 }

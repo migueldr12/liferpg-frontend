@@ -20,6 +20,22 @@ export const CUSTOM_GOAL_MAX = 60;
 export const AGE_MIN = 1;
 export const AGE_MAX = 120;
 
+const pad = (n) => String(n).padStart(2, '0');
+/** Fecha local en formato AAAA-MM-DD (lo que usa <input type="date">). */
+export const isoDate = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+
+/** Edad cumplida hoy a partir de "AAAA-MM-DD"; null si la fecha no es válida o es futura. */
+export function ageFromBirthDate(value, today = new Date()) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value ?? '');
+  if (!match) return null;
+  const [year, month, day] = match.slice(1).map(Number);
+  const birth = new Date(year, month - 1, day);
+  if (birth.getFullYear() !== year || birth.getMonth() !== month - 1 || birth.getDate() !== day || birth > today) return null;
+  let age = today.getFullYear() - year;
+  if (today.getMonth() < month - 1 || (today.getMonth() === month - 1 && today.getDate() < day)) age -= 1;
+  return age;
+}
+
 // Reglas de la contraseña; el formulario las muestra en vivo
 export const PASSWORD_RULES = [
   { label: 'Mínimo 8 caracteres', test: (v) => v.length >= 8 },

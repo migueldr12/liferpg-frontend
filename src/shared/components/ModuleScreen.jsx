@@ -8,7 +8,7 @@ export function ModuleTabs({ module, prefix }) {
   const path = pathname.slice(base.length).replace(/^\/|\/$/g, '');
   const selected = module.screens.find((screen) => screen.path === path)?.path
     ?? (module.id === 'm09' && path ? 'detalle'
-      : module.id === 'm07' && path.startsWith('perfil/') ? ''
+      : module.id === 'm07' && path.startsWith('perfil/') ? 'party'
         : module.id === 'm10' && path === 'avisos' ? '' : module.screens[0].path);
   return (
     <nav className="module-tabs" aria-label={`Secciones de ${module.label}`}>

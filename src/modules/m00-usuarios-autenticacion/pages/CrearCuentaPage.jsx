@@ -1,3 +1,4 @@
+import { BackLink } from '../../../shared/components/BackLink';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AuthError, signOut, signUpWithEmail } from '../api/authService';
@@ -5,7 +6,7 @@ import { crearCuenta } from '../api/cuenta.api';
 import { useSession } from '../hooks/SessionProvider';
 import { AuthShell, Busy, Chip, Field, PasswordInput } from '../components/AuthShell';
 import {
-  AGE_MAX, AGE_MIN, CUSTOM_GOAL_MAX, GENDER_OPTIONS, GOAL_OPTIONS, NAME_MAX, PASSWORD_RULES, isValidEmail, isValidPassword,
+  AGE_MAX, AGE_MIN, CUSTOM_GOAL_MAX, ageFromBirthDate, isoDate, GENDER_OPTIONS, GOAL_OPTIONS, NAME_MAX, PASSWORD_RULES, isValidEmail, isValidPassword,
 } from '../utils/accountOptions';
 
 // M00 · Crear cuenta (RF001 · RDF001).
@@ -18,7 +19,7 @@ export default function CrearCuentaPage() {
   const [password, setPassword] = useState('');
   const [firstName, setFirstName] = useState(session.user?.displayName?.split(' ')[0] ?? '');
   const [lastName, setLastName] = useState(session.user?.displayName?.split(' ').slice(1).join(' ') ?? '');
-  const [ageText, setAgeText] = useState('');
+  const [birthDate, setBirthDate] = useState('');
   const [gender, setGender] = useState(null);
   const [goals, setGoals] = useState([]);
   const [customOn, setCustomOn] = useState(false);
@@ -27,13 +28,15 @@ export default function CrearCuentaPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
 
-  const age = Number(ageText);
+  const age = ageFromBirthDate(birthDate);
+  const today = new Date();
+  const oldest = new Date(today.getFullYear() - AGE_MAX, today.getMonth(), today.getDate());
   const errors = {};
   if (!loggedIn && !isValidEmail(email)) errors.email = 'Escribe un correo válido.';
   if (!loggedIn && !isValidPassword(password)) errors.password = 'La contraseña no cumple las reglas.';
   if (!firstName.trim()) errors.firstName = 'Escribe tu nombre.';
   if (!lastName.trim()) errors.lastName = 'Escribe tu apellido.';
-  if (!/^\d+$/.test(ageText) || age < AGE_MIN || age > AGE_MAX) errors.age = `Edad de ${AGE_MIN} a ${AGE_MAX}.`;
+  if (age == null || age < AGE_MIN || age > AGE_MAX) errors.birthDate = 'Elige tu fecha de nacimiento (el día, el mes y el año).';
   if (!gender) errors.gender = 'Elige una opción.';
   if (goals.length === 0 && !(customOn && customGoal.trim())) errors.goals = 'Elige al menos una meta o escribe la tuya.';
   const shown = (field) => (submitted ? errors[field] : null);
@@ -69,6 +72,7 @@ export default function CrearCuentaPage() {
       title={loggedIn ? 'Cuéntanos de ti' : 'Crear cuenta'}
       subtitle={loggedIn ? 'Un último paso para empezar tu aventura.' : 'Crea tu cuenta y empieza tu aventura con tu mascota.'}
     >
+      {!loggedIn && <BackLink to="/acceso/login">Volver a iniciar sesión</BackLink>}
       <form className="auth-form" onSubmit={submit} noValidate>
         <Field label="Correo" error={shown('email')}>
           <input className={`auth-input ${shown('email') ? 'auth-input--error' : ''}`} type="email" value={email} onChange={(e) => setEmail(e.target.value)} disabled={loggedIn} placeholder="tucorreo@ejemplo.com" autoComplete="email" spellCheck={false} />
@@ -96,8 +100,9 @@ export default function CrearCuentaPage() {
         )}
 
         <div className="auth-row">
-          <Field label="Edad" error={shown('age')}>
-            <input className={`auth-input ${shown('age') ? 'auth-input--error' : ''}`} inputMode="numeric" value={ageText} onChange={(e) => setAgeText(e.target.value.replace(/\D/g, ''))} maxLength={3} placeholder="21" />
+          <Field label="Fecha de nacimiento" error={shown('birthDate')}>
+            <input className={`auth-input ${shown('birthDate') ? 'auth-input--error' : ''}`} type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)}
+              min={isoDate(oldest)} max={isoDate(today)} autoComplete="bday" />
           </Field>
           <span />
         </div>

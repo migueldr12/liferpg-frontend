@@ -1,3 +1,4 @@
+import { EmptyState, Hint } from '../../../shared/components/EmptyState';
 import XpChart from '../components/XpChart';
 import { MAX_LEVEL, MILESTONES, useCurvaXp } from '../hooks/useCurvaXp';
 import '../components/economia.css';
@@ -16,8 +17,12 @@ export default function CurvaXpPage() {
   return (
     <div className="m14">
 
-      {vm.loading || !vm.draft ? (
-        <p className="texto-suave">Cargando economía…</p>
+      {vm.loading ? (
+        <EmptyState kind="loading" title="Cargando la economía…">Estamos trayendo la curva de XP y los puntos vigentes.</EmptyState>
+      ) : !vm.draft ? (
+        <EmptyState kind="error" title="No se pudo cargar la economía" action={{ label: 'Reintentar', onClick: () => window.location.reload() }}>
+          {vm.error ? `${vm.error}. ` : ''}Revisa tu conexión y que tu cuenta tenga permisos de administrador.
+        </EmptyState>
       ) : (
         <div className="m14-grid-curva">
           {/* Parámetros del borrador (RDF135, RDF136) */}
@@ -66,9 +71,10 @@ export default function CurvaXpPage() {
             {vm.error && <p className="m14-error">{vm.error}</p>}
             {vm.notice && <p className="m14-notice">{vm.notice}</p>}
 
-            <button className="m14-btn-primario" onClick={vm.publish} disabled={!vm.hasChanges || vm.saving}>
+            <button className="m14-btn-primario" onClick={vm.publish} disabled={!vm.hasChanges || vm.saving} aria-describedby="curva-ayuda">
               {vm.saving ? 'Publicando…' : `Publicar como v${vm.nextVersion}`}
             </button>
+            <Hint id="curva-ayuda">{vm.hasChanges ? 'Publicar crea una versión nueva; no cambia el XP que los jugadores ya ganaron.' : 'Mueve un control (base, exponente, puntos o precios) para activar la publicación.'}</Hint>
           </section>
 
           {/* Vista previa de la curva (RDF134) */}

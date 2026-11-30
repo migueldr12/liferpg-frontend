@@ -289,53 +289,28 @@
   font-size: 12px;
 }
 
-/* ──  Gestor de Códigos  ── */
-.m07-grid-codigos {
-  display: grid;
-  grid-template-columns: minmax(300px, 380px) 1fr;
-  gap: 20px;
+/* ──  Código de amistad y agregar amigo  ── */
+.m07-profile-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
+.m07-profile-col { display: grid; gap: 16px; min-width: 0; align-content: start; }
+@media (max-width: 860px) { .m07-profile-grid { grid-template-columns: minmax(0, 1fr); } }
+.m07-code-card h2, .m07-friend-zone h2, .m07-add-form h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font: 700 clamp(19px, 2vw, 24px)/1.2 var(--fuente-pixel, 'Pixelify Sans', monospace); }
+.m07-code-card__value {
+  margin: 0 0 14px; padding: 14px 16px; border: 2px dashed var(--action); border-radius: 8px; background: var(--bg, var(--surface-muted));
+  font: 700 clamp(26px, 5vw, 34px)/1 'Pixelify Sans', monospace; letter-spacing: .12em; text-align: center; overflow-wrap: anywhere; user-select: all;
 }
-.m07-codigo-display {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  border: 2px solid var(--verde);
-  border-radius: 8px;
-  background: var(--bg);
-  font-family: var(--fuente-pixel);
-  font-size: 20px;
-  letter-spacing: 2px;
-}
-.m07-tabla {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-.m07-tabla th, .m07-tabla td {
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--borde);
-  text-align: left;
-}
-.m07-status-tag {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: bold;
-}
-.m07-status-tag.vigente { border: 1px solid var(--verde); color: var(--verde); }
-.m07-status-tag.expirada { border: 1px solid var(--texto-suave); color: var(--texto-suave); }
-.m07-status-tag.revocada { border: 1px solid var(--rojo); color: var(--rojo); }
-.m07-status-tag.expirado { border: 1px solid var(--texto-suave); color: var(--texto-suave); }
-.m07-status-tag.revocado { border: 1px solid var(--rojo); color: var(--rojo); }
-.m07-table-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.m07-table-head span { color: var(--texto-suave); font-size: 12px; font-weight: 700; }
+.m07-code-card__actions, .m07-add-form__actions, .m07-friend-zone__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.m07-code-card__actions > *, .m07-friend-zone__actions > *, .m07-add-form__actions > * { flex: 1 1 150px; justify-content: center; }
+.m07-code-card__status:empty { display: none; }
+.m07-code-card__status { margin: 0 0 8px; color: var(--action-text); font-size: 13px; font-weight: 700; }
+.m07-add-form { margin-top: 16px; }
+.m07-code-input { width: min(100%, 320px); display: block; margin: 6px 0 10px; font: 700 22px 'Pixelify Sans', monospace; letter-spacing: .12em; text-transform: uppercase; }
+.m07-code-input::placeholder { font-weight: 500; letter-spacing: .04em; text-transform: none; color: var(--muted); opacity: .8; user-select: none; }
+.m07-add-form__error { min-height: 1.4em; margin: 8px 0 0; color: var(--red-text); font-size: 13px; font-weight: 700; }
+.m07-add-trigger { display: inline-flex; align-items: center; gap: 8px; }
 
 /* Layout responsivo */
 @media (max-width: 850px) {
-  .m07-grid-espejo,
-  .m07-grid-codigos {
+  .m07-grid-espejo {
     grid-template-columns: 1fr;
   }
 }

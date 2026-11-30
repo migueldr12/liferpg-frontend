@@ -1,3 +1,4 @@
+import { EmptyState, Hint } from '../../../shared/components/EmptyState';
 import Avatar from '../components/Avatar';
 import { PixelMascot } from '../../../shared/components/PixelMascot';
 import { mascotFor } from '../../../shared/assets/demoParty';
@@ -14,7 +15,8 @@ export default function PorAreaPage() {
   return (
     <div className="m12">
 
-      {vm.error && <p className="m12-error">{vm.error}</p>}
+      {vm.error && <EmptyState compact kind="error" title="No pudimos cargar el ranking" action={{ label: 'Reintentar', onClick: () => window.location.reload() }}>{vm.error}</EmptyState>}
+      {vm.loading && !vm.error && <EmptyState compact kind="loading" title="Calculando el ranking…">Sumamos el avance semanal de tu party en esta área.</EmptyState>}
 
       <div className="m12-grid-area">
         <section>
@@ -40,6 +42,9 @@ export default function PorAreaPage() {
               </li>
             ))}
           </ol>
+          {!vm.loading && !vm.error && vm.ranking.length === 0 && <EmptyState icon="friends" title="Aún no hay a quién comparar"
+            action={{ label: 'Agregar amigo', to: '/lite/amigos/party?agregar=1' }}>El ranking se arma con el avance semanal de tu party. Agrega amigos con su código y verás quién destaca en cada área.</EmptyState>}
+          {!vm.loading && vm.ranking.length === 1 && vm.ranking[0].isMe && <Hint>Solo apareces tú. Agrega amigos para competir en esta área.</Hint>}
         </section>
 
         {/* Referente del área */}

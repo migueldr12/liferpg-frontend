@@ -31,7 +31,7 @@ async function withPage(fn, name) {
 
 // M07 · filtros + eliminar amigo
 await withPage(async (page) => {
-  await page.goto(`${baseUrl}/lite/amigos`, { waitUntil: 'networkidle' });
+  await page.goto(`${baseUrl}/lite/amigos/party`, { waitUntil: 'networkidle' });
   await page.getByPlaceholder('Buscar por alias o nombre').fill('ana');
   await page.waitForTimeout(150);
   const cards = await page.locator('.m07-card-amigo').count();

@@ -1,3 +1,4 @@
+import { EmptyState, Hint } from '../../../shared/components/EmptyState';
 import { Icon } from '../../../shared/components/Icon';
 import { Link } from 'react-router-dom';
 import { DispatchReceipt } from '../../../shared/components/DispatchReceipt';
@@ -15,10 +16,10 @@ export default function CofrePage() {
   return (
     <div className="m08">
 
-      {vm.error && <p className="m08-error" role="alert">{vm.error}</p>}
+      {vm.error && <EmptyState compact kind="error" title="No pudimos cargar tu cofre" action={{ label: 'Reintentar', onClick: () => window.location.reload() }}>{vm.error}</EmptyState>}
 
       {vm.loading ? (
-        <p className="texto-suave" role="status">Cargando tu cofre…</p>
+        <EmptyState kind="loading" title="Abriendo tu cofre…">Estamos buscando los objetos que puedes regalar.</EmptyState>
       ) : (
         <div className="m08-grid-cofre">
           {/* Objetos del cofre con existencias (RDF088) */}
@@ -47,11 +48,13 @@ export default function CofrePage() {
                 );
               })}
             </div>
+            {!vm.chest.length && <EmptyState icon="gift" title="Tu cofre está vacío">Los objetos que consigas en la app móvil aparecen aquí. Cuando tengas alguno, elígelo y mándaselo a un amigo.</EmptyState>}
+            {vm.chest.length > 0 && !vm.selected && <Hint>Paso 1: elige un objeto de tu cofre. Paso 2: elige a tu amigo en «Enviar regalo».</Hint>}
           </section>
 
           {/* Enviar regalo (RDF082) */}
           <form className="m08-panel m08-parcel" aria-busy={vm.sending} onSubmit={(e) => { e.preventDefault(); vm.send(); }}>
-            <h2 className="titulo-pixel" style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span className="catalog-tile" style={{ width: 32, height: 32, borderRadius: 9, background: 'var(--pu)', color: '#fff' }}><Icon name="gift" size={17} /></span>Enviar regalo</h2>
+            <h2 className="titulo-pixel" style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span className="catalog-tile" style={{ width: 32, height: 32, borderRadius: 9, background: 'var(--surface-raised)', color: 'var(--text)' }}><Icon name="gift" size={17} /></span>Enviar regalo</h2>
 
             {vm.notice && <DispatchReceipt title="Regalo enviado" art={<CatalogIcon icon={vm.notice.item.icon} size={28} />} action={<Link to="/lite/botin/historial">Ver historial de botín</Link>}>
               <b>{vm.notice.item.name}</b> ya está en el inventario de <b>{vm.notice.recipient}</b>. {vm.notice.notified && 'También recibió una notificación.'}
@@ -68,7 +71,7 @@ export default function CofrePage() {
                 </button>
               ))}
             </div>
-            {!vm.friends.length && <p className="texto-suave">Añade amigos para poder enviarles regalos.</p>}
+            {!vm.friends.length && <Hint>Aún no tienes amigos para regalarles. <Link to="/lite/amigos/party?agregar=1">Agregar un amigo</Link></Hint>}
 
             <span className="m08-label">Objeto</span>
             {vm.selected ? (

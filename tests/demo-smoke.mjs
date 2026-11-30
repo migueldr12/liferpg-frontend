@@ -27,11 +27,12 @@ try {
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage();
   await page.goto(`${webUrl}/lite/amigos`);
-  await page.getByText('Beto Demo').first().waitFor({ timeout: 30000 });
-  await page.getByRole('link', { name: 'Perfil espejo', exact: true }).click();
-  await page.getByRole('heading', { name: 'Ana Demo', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Ana Demo', exact: true }).waitFor({ timeout: 30000 });
+  await page.getByRole('heading', { name: 'Tu código de amistad' }).waitFor();
+  await page.getByRole('button', { name: 'Agregar amigo' }).first().waitFor();
   await page.getByRole('img', { name: 'Pixel, mascota de Ana Demo' }).waitFor();
   await page.getByRole('link', { name: 'Amigos', exact: true }).first().click();
+  await page.getByText('Beto Demo').first().waitFor({ timeout: 30000 });
   await page.getByRole('article', { name: 'Ficha de Beto Demo' }).getByRole('button', { name: 'Ver perfil' }).click();
   await page.waitForURL(/\/lite\/amigos\/perfil\//);
   await page.getByRole('heading', { name: 'Beto Demo', exact: true }).waitFor();

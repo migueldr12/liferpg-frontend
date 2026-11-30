@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const area = process.env.AUDIT_AREA;
 const appRoutes = [
   '/',
-  '/lite/amigos', '/lite/amigos/perfil', '/lite/amigos/codigos',
+  '/lite/amigos', '/lite/amigos/party',
   '/lite/botin/cofre', '/lite/botin/solicitudes', '/lite/botin/historial',
   '/lite/diario', '/lite/diario/detalle', '/lite/diario/graficas',
   '/lite/animo', '/lite/animo/stickers', '/lite/animo/historial',

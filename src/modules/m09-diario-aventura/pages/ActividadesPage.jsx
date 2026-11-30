@@ -1,3 +1,4 @@
+import { EmptyState } from '../../../shared/components/EmptyState';
 import { useEffect, useRef } from 'react';
 import { CatalogIcon } from '../../../shared/components/CatalogIcon';
 import { Icon } from '../../../shared/components/Icon';
@@ -21,7 +22,7 @@ export default function ActividadesPage() {
   return (
     <div className="m09">
 
-      {vm.error && <p className="m09-error" role="alert">{vm.error}</p>}
+      {vm.error && <EmptyState compact kind="error" title="No pudimos cargar tu diario" action={{ label: 'Reintentar', onClick: () => window.location.reload() }}>{vm.error}</EmptyState>}
 
       {/* Filtros por tipo, origen, estado y fecha (RDF092) */}
       <div className="m09-filtros">
@@ -55,7 +56,9 @@ export default function ActividadesPage() {
             </tbody>
           </table>
         </div>
-        {!vm.loading && !vm.error && n === 0 && <div className="m09-vacio"><p>Ninguna actividad coincide con los filtros.</p><button type="button" className="m09-btn-secundario" onClick={vm.clearFilters}>Quitar filtros</button></div>}
+        {!vm.loading && !vm.error && n === 0 && <EmptyState icon="book" title="No hay actividades que mostrar" action={{ label: 'Quitar filtros', onClick: vm.clearFilters }}>
+          Prueba con otros filtros. Si apenas empiezas, tus misiones, hábitos y sesiones de enfoque aparecen aquí en cuanto los registras en la app móvil.
+        </EmptyState>}
         {!vm.loading && !vm.error && n > 0 && <p className="adventure-ledger__hint">Desplázate dentro del registro para ver más.<span> Desliza hacia los lados para consultar todas las columnas.</span></p>}
       </section>
     </div>

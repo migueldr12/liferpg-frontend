@@ -1,3 +1,4 @@
+import { EmptyState } from '../../../shared/components/EmptyState';
 import { CatalogIcon } from '../../../shared/components/CatalogIcon';
 import Donut from '../components/Donut';
 import StackedBars from '../components/StackedBars';
@@ -12,7 +13,11 @@ export default function GraficasPage() {
   return (
     <div className="m09">
 
-      {vm.error && <p className="m09-error" role="alert">{vm.error}</p>}
+      {vm.error && <EmptyState compact kind="error" title="No pudimos cargar tus gráficas" action={{ label: 'Reintentar', onClick: () => window.location.reload() }}>{vm.error}</EmptyState>}
+      {!vm.loading && !vm.error && vm.total === 0 && <EmptyState compact icon="chart" title="Todavía no hay actividades en este rango"
+        secondary={{ label: 'Ver el diario', to: '/lite/diario' }}>
+        Las misiones, hábitos y sesiones de enfoque se registran en la app móvil. Completa alguna, o cambia el rango (arriba a la derecha) para ver periodos anteriores.
+      </EmptyState>}
 
       <div className="m09-grid-graficas">
         {/* Cumplidas por periodo (RDF096 · RDF098) */}

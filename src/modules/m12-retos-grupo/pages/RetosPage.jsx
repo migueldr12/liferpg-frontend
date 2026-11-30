@@ -1,3 +1,6 @@
+import { BackLink } from '../../../shared/components/BackLink';
+import { EmptyState, Hint } from '../../../shared/components/EmptyState';
+import { Link } from 'react-router-dom';
 import { CatalogIcon } from '../../../shared/components/CatalogIcon';
 import Avatar from '../components/Avatar';
 import { METRIC_OPTIONS } from '../api/retosApi';
@@ -31,16 +34,16 @@ export default function RetosPage() {
         </div>
       ))}
 
-      {vm.error && <p className="m12-error" role="alert">{vm.error}</p>}
+      {vm.error && <EmptyState compact kind="error" title="No pudimos cargar tus retos" action={{ label: 'Reintentar', onClick: () => window.location.reload() }}>{vm.error}</EmptyState>}
       {vm.notice && <p className="m12-notice" role="status">{vm.notice}</p>}
 
       {vm.loading ? (
-        <p className="texto-suave" role="status">Cargando retos…</p>
+        <EmptyState kind="loading" title="Cargando tus retos…">Estamos buscando las metas de tu party.</EmptyState>
       ) : (
         <div className="m12-grid-retos">
           {/* Lista de retos activos */}
           <div className="m12-lista">
-            {!vm.error && !vm.challenges.length && <p className="texto-suave">Aún no tienes retos. Crea una meta e invita a tu equipo.</p>}
+            {!vm.error && !vm.challenges.length && <Hint>Aún no tienes retos. Toca «Crear reto», ponle una meta e invita a tu equipo.</Hint>}
             {vm.challenges.map((r) => {
               const meta = areaMeta(r.type);
               return (
@@ -76,9 +79,16 @@ export default function RetosPage() {
               <small className="texto-suave">Fecha de cierre: {vm.form.deadline}</small>
               <span className="m12-label">Invitar amigos</span>
               <div className="m12-invitados">{vm.friends.map((f) => <label key={f.id} className={vm.form.invited.includes(f.id) ? 'm12-chip activo' : 'm12-chip'}><input type="checkbox" checked={vm.form.invited.includes(f.id)} onChange={() => vm.toggleInvited(f.id)} /><Avatar person={f} size={28} />{f.name}</label>)}</div>
+              {!vm.friends.length && <Hint>Aún no tienes amigos a quienes invitar. <Link to="/lite/amigos/party?agregar=1">Agregar un amigo</Link> (puedes crear el reto sin invitados).</Hint>}
               <button type="submit" className="m12-btn-primario">Crear y enviar {vm.form.invited.length} invitaciones</button>
+              <BackLink onClick={vm.closeForm}>Cancelar y volver</BackLink>
             </form>
-          ) : c && (
+          ) : !c ? (
+            <EmptyState icon="flag" title={vm.challenges.length ? 'Elige un reto para ver su avance' : 'Crea tu primer reto'}
+              action={vm.challenges.length ? undefined : { label: 'Crear reto', onClick: vm.openForm }}>
+              {vm.challenges.length ? 'Toca un reto de la lista para ver cuánto aporta cada integrante de tu party.' : 'Un reto es una meta que se llena con el esfuerzo de todo tu equipo.'}
+            </EmptyState>
+          ) : (
             <section className="m12-panel">
               <div className="m12-detalle-head">
                 <div>

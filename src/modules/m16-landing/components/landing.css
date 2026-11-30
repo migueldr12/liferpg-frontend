@@ -33,7 +33,7 @@
 .lp-nav__menu { display: none; }
 .lp-nav__menu summary { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 9px; border: 1px solid var(--border); border-radius: var(--folio-control-radius); background: var(--surface); color: var(--text); font-size: 12px; font-weight: 800; cursor: pointer; list-style: none; }
 .lp-nav__menu summary::-webkit-details-marker { display: none; }
-.lp-nav__menu summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.lp-nav__menu summary:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .lp-nav__menu[open] summary svg { transform: rotate(90deg); }
 .lp-nav__menu nav { position: absolute; inset: calc(100% + 5px) var(--lp-gutter) auto auto; display: grid; gap: 2px; min-width: 176px; padding: 5px; border: 1px solid var(--border); border-radius: var(--folio-radius); background: var(--surface); box-shadow: var(--shadow-sm); }
 .lp-nav__menu nav a { display: flex; align-items: center; min-height: 44px; padding: 5px 10px; font-size: 14px; }
@@ -183,7 +183,7 @@
 .lp-faq__item { border: 2px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
 .lp-faq__item summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; cursor: pointer; list-style: none; font: 600 18px var(--font-pixel); }
 .lp-faq__item summary::-webkit-details-marker { display: none; }
-.lp-faq__item summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; border-radius: var(--radius-md); }
+.lp-faq__item summary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; border-radius: var(--radius-md); }
 .lp-faq__chev { flex: none; color: var(--muted); transition: transform .18s ease; }
 .lp-faq__item[open] .lp-faq__chev { transform: rotate(90deg); color: var(--green); }
 .lp-faq__item p { padding: 0 18px 18px; color: var(--muted); font-size: 15px; line-height: 1.7; max-width: 65ch; }

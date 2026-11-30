@@ -465,7 +465,7 @@
   transform: translateX(16px);
 }
 .m14-switch input:focus-visible + .m14-switch-ui {
-  outline: 2px solid var(--oro);
+  outline: 2px solid var(--text);
 }
 
 /* ── 14.3 Push ── */

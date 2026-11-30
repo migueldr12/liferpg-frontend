@@ -2,27 +2,22 @@
 export const liteModules = [
   {
     id: "m07",
-    label: "Amigos",
+    label: "Perfil",
     icon: "friends",
     path: "amigos",
-    description: "Tu equipo, sus perfiles y los códigos de amistad.",
+    description: "Tu perfil, tu código de amistad y tu party.",
     screens: [
       {
-        label: "Amigos",
+        label: "Mi perfil",
         path: "",
+        title: "Tu perfil",
+        subtitle: "Mira tu mascota y tu progreso, copia tu código y agrega amigos con el suyo.",
+      },
+      {
+        label: "Amigos",
+        path: "party",
         title: "Tu party",
-        subtitle: "Consulta el progreso de tus amigos y añade nuevos compañeros con un código.",
-      },
-      {
-        label: "Perfil espejo",
-        path: "perfil",
-        subtitle: "Consulta tu mascota, tus puntos y tu progreso.",
-      },
-      {
-        label: "Códigos",
-        path: "codigos",
-        title: "Códigos de amistad",
-        subtitle: "Conecta con otros aventureros",
+        subtitle: "Consulta el progreso de tus amigos. Para sumar a alguien, toca «Agregar amigo» y escribe su código.",
       },
     ],
   },

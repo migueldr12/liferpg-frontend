@@ -1,3 +1,4 @@
+import { BackLink } from '../../../shared/components/BackLink';
 import React, { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AuthError, sendPasswordReset } from '../api/authService';
@@ -32,6 +33,7 @@ export default function RecuperarPage() {
 
   return (
     <AuthShell hero={false} title="Recuperar contraseña" subtitle={sentTo ? null : 'Escribe el correo de tu cuenta y te enviaremos un enlace para crear una contraseña nueva.'}>
+      <BackLink to="/acceso/login">Volver a iniciar sesión</BackLink>
       {sentTo ? (
         <>
           <p className="auth-notice" role="status">Si {sentTo} tiene una cuenta, te llegará un correo con un enlace para crear una contraseña nueva. Revisa también la carpeta de spam.</p>

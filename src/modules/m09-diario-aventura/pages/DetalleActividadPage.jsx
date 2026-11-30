@@ -1,3 +1,5 @@
+import { BackLink } from '../../../shared/components/BackLink';
+import { EmptyState } from '../../../shared/components/EmptyState';
 import { Icon } from '../../../shared/components/Icon';
 import { CatalogIcon } from '../../../shared/components/CatalogIcon';
 import { Link, Navigate, useParams } from 'react-router-dom';
@@ -10,10 +12,9 @@ import '../components/diario.css';
 export function UltimaActividad() {
   const id = getLastViewedId();
   if (id) return <Navigate to={`/lite/diario/${id}`} replace />;
-  return <div className="m09"><div className="m09-vacio">
-    <p>Abre una actividad para ver sus puntos y notas de seguimiento.</p>
-    <Link to="/lite/diario" className="m09-btn-secundario">Ver actividades</Link>
-  </div></div>;
+  return <div className="m09"><EmptyState icon="book" title="Aún no abres ninguna actividad" action={{ label: 'Elegir una actividad', to: '/lite/diario' }}>
+    Elige una en el listado del diario para ver sus puntos y escribir notas de seguimiento.
+  </EmptyState></div>;
 }
 
 // 9.2 Estado de actividad (RF029): detalle y notas de seguimiento
@@ -25,10 +26,9 @@ export default function DetalleActividadPage() {
   if (vm.notFound) {
     return (
       <div className="m09">
-        <div className="m09-vacio">
-          <p>No encontramos esa actividad.</p>
-          <Link to="/lite/diario" className="m09-btn-secundario">Volver al diario</Link>
-        </div>
+        <EmptyState icon="search" title="No encontramos esa actividad" action={{ label: 'Volver al diario', to: '/lite/diario' }}>
+          Puede que se haya eliminado. Elige otra en el listado.
+        </EmptyState>
       </div>
     );
   }
@@ -36,15 +36,17 @@ export default function DetalleActividadPage() {
   return (
     <div className="m09">
 
-      {vm.error && <p className="m09-error" role="alert">{vm.error}</p>}
+      {vm.error && (a
+        ? <p className="m09-error" role="alert">{vm.error}</p>
+        : <EmptyState kind="error" title="No pudimos cargar la actividad" action={{ label: 'Reintentar', onClick: () => window.location.reload() }} secondary={{ label: 'Volver al diario', to: '/lite/diario' }}>{vm.error}</EmptyState>)}
 
       {vm.loading ? (
-        <p className="texto-suave">Cargando actividad…</p>
+        <EmptyState kind="loading" title="Cargando la actividad…">Estamos trayendo sus puntos y tus notas.</EmptyState>
       ) : a ? (
         <>
+          <div className="back-row back-row--top"><BackLink to="/lite/diario">Volver al diario</BackLink></div>
           <header className="m09-activity-header">
             <div>
-              <Link to="/lite/diario">← Actividades</Link>
               <h2 className="titulo-pixel">{a.title}</h2>
               <p className="texto-suave">{a.subtitle}</p>
             </div>
@@ -149,6 +151,7 @@ export default function DetalleActividadPage() {
             )}
           </section>
           </div>
+          <div className="back-row back-row--bottom"><BackLink to="/lite/diario">Volver al diario</BackLink></div>
         </>
       ) : null}
     </div>
