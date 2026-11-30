@@ -142,3 +142,11 @@
   .workspace-brand svg { width: 16px; }
   .chapter__seal { display: none; }
 }
+
+/* Barra inferior en pantallas angostas: Poppins es más ancha, así que se recortan holguras para que
+   ninguna etiqueta (p. ej. «Progreso») quede cortada. */
+@media (max-width: 420px) {
+  .app-shell .bottom-dock { width: calc(100% - 8px); padding-inline: 2px; gap: 0; }
+  .app-shell .bottom-dock__link { flex: 1 1 auto; letter-spacing: -0.015em; }
+  .app-shell .bottom-dock__link--active { font-weight: 600; }
+}

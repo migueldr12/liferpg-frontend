@@ -226,3 +226,7 @@ h1, h2, h3 { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Pixelify Sans dibuja mal la ligadura "fi" ("Perfil" se lee "PerAl"): sin ligaduras en todo el sitio. */
+/* Va con !important porque el atajo `font:` de cada componente reinicia font-variant-ligatures. */
+*, *::before, *::after { font-variant-ligatures: none !important; }
