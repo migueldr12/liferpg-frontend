@@ -108,7 +108,7 @@
    contenido con su propio desplazamiento y barra inferior. */
 /* min-height: 0 anula el `min-height: 100vh` global: en iOS Safari 100vh es la altura SIN barras del
    navegador y empujaba la barra inferior fuera de la pantalla (segundo scroll). */
-.app-shell { position: fixed; inset: 0; height: 100vh; height: 100dvh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }.app-shell .workspace-masthead { flex: none; }
+.app-shell.app-shell { position: fixed; inset: 0; height: auto; min-height: 0; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }.app-shell .workspace-masthead { flex: none; }
 .app-shell .workspace-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: 12px; }
 .app-shell .bottom-dock {
   position: relative; left: auto; bottom: auto; transform: none; flex: none;
@@ -147,7 +147,7 @@
 /* Barra inferior en pantallas angostas: Poppins es más ancha, así que se recortan holguras para que
    ninguna etiqueta (p. ej. «Progreso») quede cortada. */
 @media (max-width: 420px) {
-  .app-shell .bottom-dock { width: calc(100% - 8px); padding-inline: 2px; gap: 0; }
-  .app-shell .bottom-dock__link { flex: 1 1 auto; letter-spacing: -0.015em; }
+  .app-shell .bottom-dock { width: calc(100% - 8px); max-width: 100%; padding-inline: 2px; gap: 0; }
+  .app-shell .bottom-dock__link { flex: 1 1 0; width: auto; min-width: 0; letter-spacing: -0.015em; }
   .app-shell .bottom-dock__link--active { font-weight: 600; }
 }
