@@ -106,8 +106,9 @@
 
 /* La barra de navegación nunca tapa contenido: la página se divide en cabecera fija, zona de
    contenido con su propio desplazamiento y barra inferior. */
-.app-shell { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-.app-shell .workspace-masthead { flex: none; }
+/* min-height: 0 anula el `min-height: 100vh` global: en iOS Safari 100vh es la altura SIN barras del
+   navegador y empujaba la barra inferior fuera de la pantalla (segundo scroll). */
+.app-shell { position: fixed; inset: 0; height: 100vh; height: 100dvh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }.app-shell .workspace-masthead { flex: none; }
 .app-shell .workspace-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: 12px; }
 .app-shell .bottom-dock {
   position: relative; left: auto; bottom: auto; transform: none; flex: none;
