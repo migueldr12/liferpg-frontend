@@ -74,7 +74,10 @@
 .companion-sheet__confirm p { width: 100%; font-size: 0.8125rem; }
 .companion-sheet__confirm button { min-height: 44px; }
 
-.companion-profile { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr); gap: 18px; align-items: start; max-width: 1060px; }
+.companion-profile { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr); gap: 18px; align-items: start; max-width: 1060px; padding-bottom: 24px; }
+.companion-profile > .back-row { grid-column: 1 / -1; margin: 0; }
+.companion-profile > .companion-sheet { grid-column: 1; grid-row: 2; }
+.companion-profile > .companion-profile__record { grid-column: 2; grid-row: 2; }
 .companion-sheet--expanded .companion-sheet__identity { grid-template-columns: minmax(96px, 30%) minmax(0, 1fr); padding: clamp(14px, 3vw, 28px); }
 .companion-sheet--expanded .companion-sheet__portrait > :is(.pet, svg) { max-width: 100%; }
 .companion-sheet--expanded .companion-sheet__name h2 { font-size: clamp(1.5625rem, 4vw, 2.75rem); }
@@ -92,4 +95,7 @@
 .companion-profile__record dd { margin: 0; font: 700 1.25rem var(--font-body); }
 .companion-profile__wardrobe h3 { margin: 0 0 6px; font-size: 0.875rem; }
 .companion-profile__wardrobe ul { margin: 0; padding-inline-start: 20px; }
-@media (max-width: 760px) { .companion-profile { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .companion-profile { grid-template-columns: minmax(0, 1fr); }
+  .companion-profile > .companion-sheet, .companion-profile > .companion-profile__record { grid-column: 1; grid-row: auto; }
+}
