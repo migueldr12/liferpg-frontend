@@ -11,3 +11,6 @@ export const crearCuenta = (datos) => http('/usuarios/me/cuenta', { method: 'POS
 export const elegirMascota = (pet) => http('/usuarios/me/mascota', { method: 'PUT', body: { pet } });
 
 export const getCuenta = () => http('/usuarios/me/cuenta');
+
+/** RDF008 · avisa al servidor que se cierra la sesión, para que quede en la bitácora (el logout es local en Firebase). */
+export const avisarCierreSesion = () => http('/usuarios/me/sesion/cierre', { method: 'POST' });

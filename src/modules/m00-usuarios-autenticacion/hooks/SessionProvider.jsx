@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AUTH_MODE } from '../../../config/env';
 import { observeAuth, signOut as firebaseSignOut } from '../api/authService';
-import { getCuenta, getSesion } from '../api/cuenta.api';
+import { avisarCierreSesion, getCuenta, getSesion } from '../api/cuenta.api';
 
 // Sesión de la PWA (M00). Mismo recorrido que la app móvil (app/_layout.tsx):
 //   loading      → Firebase aún restaura la sesión guardada (pantalla de carga)
@@ -55,6 +55,8 @@ export function SessionProvider({ children }) {
 
   const refresh = useCallback(() => load(userRef.current), [load]);
   const logout = useCallback(async () => {
+    // Deja el cierre en la bitácora del servidor; si tarda o falla, se cierra la sesión de todos modos
+    await Promise.race([avisarCierreSesion().catch(() => null), new Promise((r) => setTimeout(r, 2500))]);
     await firebaseSignOut();
     // Recarga completa: borra lo que el usuario anterior dejó en memoria (módulos, cachés)
     window.location.assign('/acceso/login');
